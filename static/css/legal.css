@@ -1,0 +1,262 @@
+/* Legal / policy pages (privacy.html, delete-account.html, terms/*.html) */
+
+.legal-page {
+  padding: 4.5rem 0 7rem;
+}
+.legal-page .container {
+  max-width: 820px;
+}
+
+/* ---- Hero header ---- */
+.legal-hero {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.legal-hero .eyebrow { margin-bottom: .5rem; }
+.legal-hero h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+  margin: .3rem 0 1rem;
+  letter-spacing: -.025em;
+}
+.legal-meta {
+  font-size: .88rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  line-height: 1.6;
+}
+.legal-meta strong { color: var(--body); }
+.legal-meta .tag { vertical-align: middle; }
+
+/* ---- Table of contents ---- */
+.legal-toc {
+  background: var(--gray-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin: 0 0 2.5rem;
+  font-size: .88rem;
+}
+.legal-toc h4 {
+  font-size: .73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  margin: 0 0 .75rem;
+}
+.legal-toc ol {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .2rem .75rem;
+}
+@media (max-width: 600px) { .legal-toc ol { grid-template-columns: 1fr; } }
+.legal-toc li { margin: 0; line-height: 1.5; }
+.legal-toc a { color: var(--brand); text-decoration: none; }
+.legal-toc a:hover { text-decoration: underline; }
+
+/* ---- Sections ---- */
+.legal-section {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.legal-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+.legal-section h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 .9rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.legal-section h3 {
+  font-size: .95rem;
+  font-weight: 600;
+  margin: 1.5rem 0 .5rem;
+  color: var(--ink);
+}
+.legal-section p {
+  margin: 0 0 .9rem;
+  color: var(--body);
+  line-height: 1.65;
+}
+.legal-section ul,
+.legal-section ol {
+  padding-left: 1.6rem;
+  margin: 0 0 .9rem;
+  color: var(--body);
+}
+.legal-section li { margin-bottom: .4rem; line-height: 1.6; }
+.legal-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: .875rem;
+}
+.legal-section th,
+.legal-section td {
+  text-align: left;
+  padding: .55rem .9rem;
+  border: 1px solid var(--line);
+  color: var(--body);
+  line-height: 1.5;
+}
+.legal-section th {
+  background: var(--gray-bg);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.legal-section a { color: var(--brand); }
+.legal-section a:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .legal-section table { font-size: .8rem; }
+  .legal-section th, .legal-section td { padding: .45rem .6rem; }
+}
+
+/* ---- Placeholder values (needs real input) ---- */
+mark.ph {
+  background: var(--amber-bg);
+  color: var(--amber);
+  padding: .1rem .35rem;
+  border-radius: 3px;
+  font-size: .88em;
+  font-weight: 600;
+  font-style: normal;
+  border: 1px solid rgba(217,119,6,.25);
+}
+
+/* ---- Notice / callout box ---- */
+.legal-notice {
+  display: flex;
+  gap: .9rem;
+  align-items: flex-start;
+  background: var(--amber-bg);
+  border: 1px solid rgba(217,119,6,.3);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  font-size: .9rem;
+  color: var(--body);
+  line-height: 1.6;
+}
+.legal-notice svg { flex: none; color: var(--amber); margin-top: .15rem; }
+.legal-notice p { margin: 0; }
+
+/* ---- Delete account: option cards ---- */
+.legal-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+@media (max-width: 600px) { .legal-options { grid-template-columns: 1fr; } }
+.legal-option {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+.legal-option--primary {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+}
+.legal-option h3 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.legal-option h3 .opt-num {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.legal-option--primary h3 .opt-num {
+  background: var(--brand-fill);
+  color: #fff;
+}
+
+/* ---- Numbered steps ---- */
+.legal-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+.legal-steps li {
+  counter-increment: step;
+  display: flex;
+  gap: .9rem;
+  align-items: flex-start;
+  padding: .6rem 0;
+}
+.legal-steps li + li { border-top: 1px solid var(--line); }
+.legal-steps li::before {
+  content: counter(step);
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+  font-size: .78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: .05rem;
+}
+.legal-option--primary .legal-steps li + li { border-color: var(--brand-line); }
+.legal-option--primary .legal-steps li::before {
+  background: var(--brand-fill);
+  color: #fff;
+}
+.legal-steps li span { color: var(--body); line-height: 1.6; }
+.legal-steps li strong { color: var(--ink); }
+
+/* ---- Outline list (tenant terms sections) ---- */
+.outline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: outline;
+}
+.outline-list > li {
+  counter-increment: outline;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 1.1rem;
+  line-height: 1.55;
+  color: var(--body);
+}
+.outline-list > li::before {
+  content: counter(outline);
+  flex: none;
+  color: var(--muted);
+  font-weight: 700;
+  min-width: 1.6rem;
+  font-size: .85rem;
+  padding-top: .05rem;
+}
+.outline-list > li:first-child { padding-top: 0; }
+.outline-list > li:last-child { border-bottom: none; padding-bottom: 0; }
+.outline-list > li strong { color: var(--ink); }
