@@ -110,6 +110,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .btn--primary:active { background: var(--brand-press); }
 .btn--ghost { background: var(--surface); border-color: var(--line-2); color: var(--brand); }
 .btn--ghost:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+/* Disabled login buttons (invite-only) stay clickable so they can show the toast */
+.js-login[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.js-login[aria-disabled="true"]:hover { border-color: var(--line-2); background: var(--surface); text-decoration: none; }
+.link.js-login[aria-disabled="true"]:hover { background: none; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 1000; max-width: min(440px, calc(100% - 32px)); padding: 12px 18px; border-radius: var(--radius-md); background: var(--ink); color: var(--page); font: 500 .95rem/1.45 var(--font-body); text-align: center; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .2s, transform .2s; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.toast a:hover { opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 .btn--float { background: var(--surface); box-shadow: var(--shadow-md); }
 .btn-text { display: inline-flex; gap: .35rem; font-weight: 600; color: var(--brand); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .arrow { display: inline-block; transition: transform .3s; }
