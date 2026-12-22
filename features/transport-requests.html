@@ -394,22 +394,6 @@
     </div>
   </footer>
 
-  <!-- WORKSPACE LOGIN DIALOG -->
-  <dialog id="login-dialog" aria-labelledby="login-title">
-    <form method="dialog" id="login-form">
-      <button class="dialog__close" value="cancel" aria-label="Close" formnovalidate>&times;</button>
-      <h2 id="login-title" data-i18n="login.title">Log in to your workspace</h2>
-      <p class="muted" data-i18n="login.lead">Every organization has its own Optilogist address.</p>
-      <label for="workspace" style="font-weight:600;font-size:.9rem" data-i18n="login.label">Workspace name</label>
-      <div class="field">
-        <input id="workspace" name="workspace" autocomplete="organization" required pattern="[A-Za-z0-9-]+" placeholder="yourcompany" data-i18n-ph="login.ph">
-        <span class="js-domain"></span>
-      </div>
-      <button class="btn btn--primary" style="width:100%" value="go" data-i18n="login.go">Continue</button>
-      <p class="dialog__note" data-i18n="login.note">Got an invite? Use the link in your email or SMS to set your password first.</p>
-    </form>
-  </dialog>
-
   <script src="../static/js/landing-i18n-bn.js"></script>
   <script src="../static/js/feature-transport-requests-bn.js"></script>
   <script src="../static/js/landing.js"></script>
