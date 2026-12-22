@@ -1,0 +1,75 @@
+/* Sample fleet map on features/live-gps-geofencing.html. */
+.fleetmap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-md); margin-top: 2.5rem; }
+.fleetmap__main { position: relative; min-width: 0; }
+.fleetmap__map { position: relative; background: var(--map-bg); aspect-ratio: 16 / 9; }
+.fleetmap__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fm-fence { fill: rgba(91,101,220,.10); stroke: var(--brand); stroke-dasharray: 4 4; transition: fill .3s; }
+.fm-dot { fill: var(--brand); }
+.fm-site.is-hit .fm-fence { animation: fm-hit 1.2s ease-out; }
+@keyframes fm-hit { 0% { fill: rgba(91,101,220,.38); } 100% { fill: rgba(91,101,220,.10); } }
+.fm-trail { stroke: var(--brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.fm-veh { cursor: pointer; }
+.fm-veh__body { stroke: var(--surface); stroke-width: 2.5; }
+.fm-veh__ring { fill: none; stroke: transparent; stroke-width: 3; }
+.fm-veh__arrow { fill: #fff; }
+.fm-veh.is-selected .fm-veh__ring { stroke: var(--brand); }
+.fm-moving .fm-veh__body, .fm-swatch.fm-moving { fill: var(--success); background: var(--success); }
+.fm-idle .fm-veh__body, .fm-swatch.fm-idle { fill: var(--amber); background: var(--amber); }
+.fm-stopped .fm-veh__body, .fm-swatch.fm-stopped { fill: var(--brand); background: var(--brand); }
+.fm-lost .fm-veh__body, .fm-swatch.fm-lost { fill: var(--red); background: var(--red); }
+.fm-lost .fm-veh__body { opacity: .45; stroke-dasharray: 3 2; }
+.fleetmap__label { position: absolute; transform: translate(-50%, 0); background: var(--surface); color: var(--ink); border-radius: 6px; padding: .15rem .45rem; font-size: .7rem; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.08); pointer-events: none; }
+.fm-l-bogura { left: 15%; top: 25.5%; }
+.fm-l-mymensingh { left: 75%; top: 23%; }
+.fm-l-tangail { left: 28.75%; top: 56.5%; }
+.fm-l-gazipur { left: 60%; top: 65.5%; }
+.fm-l-dhaka { left: 70%; top: 81.5%; transform: translate(-50%, -100%); }
+.fleetmap__live { position: absolute; left: 1rem; top: 1rem; display: flex; align-items: center; gap: .35rem; background: var(--surface); border-radius: 9999px; padding: .25rem .7rem; font-size: .75rem; font-weight: 600; box-shadow: var(--shadow-sm); }
+.fleetmap__pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: fm-pulse 1.6s ease-in-out infinite; }
+@keyframes fm-pulse { 50% { opacity: .35; } }
+.fleetmap__card { position: absolute; left: 1rem; bottom: 1rem; width: 270px; background: var(--surface); border-radius: 10px; padding: .7rem .85rem; box-shadow: 0 8px 20px rgba(0,0,0,.14); font-size: .78rem; }
+.fleetmap__cardhead { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .35rem; }
+.fleetmap__cardrow { display: flex; justify-content: space-between; gap: .75rem; padding: .2rem 0; border-top: 1px solid var(--line); }
+.fleetmap__cardrow span { color: var(--muted); }
+.fleetmap__cardrow b { text-align: right; }
+.fleetmap__cardrow b.mono { white-space: nowrap; }
+.fleetmap__cardrow span { white-space: nowrap; }
+.fleetmap__side { display: flex; flex-direction: column; border-left: 1px solid var(--line); min-height: 0; }
+.fleetmap__sidehead { display: flex; justify-content: space-between; align-items: baseline; padding: .85rem 1rem; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.fleetmap__sidehead .muted { font-size: .78rem; }
+.fleetmap__list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1 1 auto; max-height: 340px; }
+.fleetmap__list button { display: grid; grid-template-columns: 10px 1fr auto; gap: .6rem; align-items: center; width: 100%; padding: .55rem 1rem; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fleetmap__list button:hover { background: var(--gray-bg); }
+.fleetmap__list button[aria-pressed="true"] { background: var(--brand-soft); }
+.fleetmap__list button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.fleetmap__plate { display: flex; flex-direction: column; min-width: 0; }
+.fleetmap__plate b { font-size: .8rem; }
+.fleetmap__plate small { color: var(--muted); font-size: .68rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fleetmap__state { display: flex; flex-direction: column; align-items: flex-end; font-size: .72rem; color: var(--muted); }
+.fleetmap__state b { color: var(--ink); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.fm-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.fm-swatch.fm-lost { opacity: .5; }
+.fm-swatch.fm-fence-key { width: 14px; height: 14px; background: rgba(91,101,220,.10); border: 1px dashed var(--brand); }
+.fleetmap__events { padding: .8rem 1rem 1rem; border-top: 1px solid var(--line); font-size: .8rem; }
+.fleetmap__events ol { list-style: none; margin: .45rem 0 0; padding: 0; display: grid; gap: .35rem; min-height: 3.6rem; }
+.fleetmap__events li { display: flex; justify-content: space-between; gap: .5rem; font-size: .74rem; }
+.fleetmap__events small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.fleetmap__legend { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; font-size: .8rem; color: var(--muted); }
+.fleetmap__legend li { display: flex; align-items: center; gap: .4rem; }
+@media (max-width: 900px) {
+  .fleetmap { grid-template-columns: 1fr; }
+  .fleetmap__side { border-left: 0; border-top: 1px solid var(--line); }
+  .fleetmap__list { max-height: 260px; }
+}
+@media (max-width: 560px) {
+  .fleetmap__label { font-size: .6rem; padding: .1rem .3rem; }
+  .fm-l-dhaka { left: 66%; top: 88.9%; transform: translate(-100%, -50%); }
+  .fm-veh__body { r: 13px; }
+  .fm-veh__ring { r: 22px; stroke-width: 4; }
+  .fm-trail { stroke-width: 5; }
+  .fleetmap__card { position: static; width: auto; border-radius: 0; box-shadow: none; border-top: 1px solid var(--line); }
+  .fleetmap__live { left: .5rem; top: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleetmap__pulse, .fm-site.is-hit .fm-fence { animation: none; }
+}
