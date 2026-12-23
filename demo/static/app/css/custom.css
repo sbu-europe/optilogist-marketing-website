@@ -6814,3 +6814,35 @@ p.paginator {
   color: var(--ux-primary);
   text-decoration: none;
 }
+
+/* TO proposals: detail and select-request pages */
+.ux-prp-card { background: var(--ux-card-bg); border: 1px solid var(--ux-border-color); border-radius: var(--ux-radius-md); margin-bottom: 20px; overflow: hidden; }
+.ux-prp-card--narrow { max-width: 560px; }
+.ux-prp-card__head { margin: 0; padding: 9.6px 16px; background: var(--ux-table-header-bg); border-bottom: 1px solid var(--ux-border-color); color: var(--ux-text-muted); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.ux-prp-card__body { padding: 16px 20px; }
+.ux-prp-facts { display: grid; grid-template-columns: 180px 1fr; gap: 7.2px 16px; margin: 0; }
+.ux-prp-facts dt { margin: 0; color: var(--ux-text-muted); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.ux-prp-facts dd { margin: 0; font-size: 13px; }
+.ux-prp-to-link { display: inline-flex; align-items: center; gap: 4px; color: var(--ux-success); font-size: .8rem; white-space: nowrap; }
+.ux-prp-note, .ux-prp-hint { margin: 0; color: var(--ux-text-muted); font-size: 13.6px; line-height: 1.5; }
+.ux-prp-amount { margin: 14.4px 0; font-size: 16px; }
+.ux-prp-table { width: 100%; border-collapse: collapse; }
+.ux-prp-table th { padding: 7.2px 5.6px; background: var(--ux-table-header-bg); border-bottom: 1px solid var(--ux-border-color); color: var(--ux-text-muted); font-size: 11.5px; font-weight: 500; letter-spacing: .04em; text-align: left; text-transform: uppercase; }
+.ux-prp-table td { padding: 7.2px 5.6px; border-bottom: 1px solid var(--ux-border-color); font-size: 13px; }
+.ux-prp-tabs { display: flex; margin-bottom: 16px; border-bottom: 1px solid var(--ux-border-color); }
+.ux-prp-tabs > button, .ux-prp-tabs > a { margin-bottom: -1px; padding: 9.6px 16px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ux-text-muted); font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.ux-prp-tabs > .is-active { border-bottom-color: var(--ux-primary); color: var(--ux-primary); }
+.ux-prp-tabs > a:hover { color: var(--ux-primary); text-decoration: none; }
+.ux-prp-panel { margin-bottom: 20px; padding: 20px; background: var(--ux-card-bg); border: 1px solid var(--ux-border-color); border-radius: var(--ux-radius-md); }
+.ux-prp-panel h2 { display: flex; align-items: center; gap: 7.2px; margin: 0 0 12px; padding: 0; background: none; color: inherit; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.ux-prp-panel h2 .bi { color: var(--ux-primary); }
+.ux-prp-alert { margin: 0 0 12px; padding: 10px 14px; background: var(--ux-primary-light); border-left: 4px solid var(--ux-primary); border-radius: 6px; font-size: 13px; }
+.ux-prp-field label { display: block; margin-bottom: 6px; color: var(--ux-text-muted); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.ux-prp-field select { width: 100%; }
+.ux-prp-req { color: var(--ux-danger); margin-left: 2px; }
+.ux-prp-hint { margin-bottom: 16px; }
+.ux-prp-submit { display: flex; justify-content: flex-end; gap: 8px; }
+.ux-prp-continue, .ux-prp-continue:hover, .ux-prp-continue:focus { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+@media (max-width: 640px) { .ux-prp-facts { grid-template-columns: 1fr; } .ux-prp-facts dd { margin-bottom: 6px; } }
+.ux-prp-submit.ux-prp-card--narrow { box-sizing: border-box; }
+.ux-prp-field .help-text { margin: 4px 0 0; padding: 0; color: var(--ux-text-muted); font-size: 12px; line-height: 1.45; }
