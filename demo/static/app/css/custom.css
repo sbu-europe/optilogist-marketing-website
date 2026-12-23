@@ -6893,3 +6893,4 @@ p.paginator {
 .ux-vc-form, .ux-vc-form .form-row, .ux-vc-form .form-row > div { overflow: visible; }
 .ux-vc-form label.required::after { content: " *"; color: var(--ux-danger); }
 .ux-vc-form select, .ux-vc-form input[type="text"], .ux-vc-form input[type="date"] { box-sizing: border-box; height: 34px; padding-top: 4px; padding-bottom: 4px; }
+.ux-vc-missing { margin: 0 0 20px; padding: 12px 16px; border-left: 4px solid var(--ux-warning); border-radius: 6px; background: var(--ux-warning-bg); font-size: 13px; }
