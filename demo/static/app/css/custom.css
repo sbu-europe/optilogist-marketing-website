@@ -6782,3 +6782,35 @@ p.paginator {
   border-color: var(--ux-grey-200);
 }
 
+
+/* Transport order list: per-row delivery challan icon */
+.ux-to-number-cell {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+#result_list .ux-to-challan-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  margin-left: 13.6px;
+  border: 1px solid var(--ux-grey-200);
+  border-radius: 4px;
+  background: var(--ux-grey-50);
+  color: var(--ux-grey-600);
+  font-size: 13.6px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+#result_list .ux-to-challan-download:hover,
+#result_list .ux-to-challan-download:focus-visible {
+  background: var(--ux-primary-light);
+  border-color: var(--ux-primary);
+  color: var(--ux-primary);
+  text-decoration: none;
+}
