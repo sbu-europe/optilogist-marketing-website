@@ -10,7 +10,7 @@
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
 <script src="static/demo/col-filter.js?v=mock3" defer></script>
-<title>Select Queue Token to view | Demo Agro Ltd Admin</title>
+<title>Select Queue Token to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
@@ -1443,13 +1443,72 @@
         
 
         
+<div class="actions">
+    <label>Action: <select name="action" required>
+  <option value="" selected>---------</option>
+  <option value="print_token">Print Token</option>
+</select></label><input type="hidden" name="pick_all" value="0" class="select-across">
+    <button type="submit" class="button" title="Run the selected action" name="index" value="0">Go</button>
+        <span class="action-counter" data-actions-icnt="1">0 of 1 selected</span>
+</div>
+<div class="results">
+<table id="result_list">
+<thead>
+<tr>
+<th scope="col" class="action-checkbox-column">
+   <div class="text"><span><input type="checkbox" id="action-toggle" aria-label="Select all objects on this page for an action"></span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-serial_number">
+   <div class="text"><a href="#" data-demo-missing="1">Serial number</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-pc_code">
+   <div class="text"><a href="#" data-demo-missing="1">P.C. Code</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_number">
+   <div class="text"><span>TO Number</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_sub_state">
+   <div class="text"><span>TO Sub-state</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-vehicle">
+   <div class="text"><span>Vehicle</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-flow_lane">
+   <div class="text"><span>Flow Lane</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-status">
+   <div class="text"><span>Status</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-issued_at sorted descending">
+   <div class="sortoptions">
+     <a class="sortremove" href="#" data-demo-missing="1" title="Remove from sorting"></a>
+     <a href="#" data-demo-missing="1" class="toggle descending" title="Toggle sorting"></a>
+   </div>
+   <div class="text"><a href="#" data-demo-missing="1">Issued at</a></div>
+   <div class="clear"></div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-poi="POI-0001"><td class="action-checkbox"><input type="checkbox" name="_picked" value="b7e3c1d2-6a4f-4e8b-9c0d-2f1e3a5b7c90" class="action-select" aria-label="Select this object for an action - Token 480512 [closed] @ Bhola Hub (POI-0001)"></td><th class="field-serial_number"><a href="queue-tokens-1.html">CC-POI-0001-20260820-001</a></th><td class="field-pc_code">480512</td><td class="field-to_number">TO-20260819-0002</td><td class="field-to_sub_state">—</td><td class="field-vehicle">Bhola-Kha-22-7789</td><td class="field-flow_lane"><span class="ux-badge ux-badge--danger"><i class="bi bi-box-arrow-in-left" style="font-size:10px;"></i> RM Inbound</span></td><td class="field-status"><span class="ux-badge ux-badge--approved"><i class="bi bi-check-circle" style="font-size:10px;"></i> Closed</span></td><td class="field-issued_at nowrap">Aug. 20, 2026, 9:10 a.m.</td></tr>
+</tbody>
+</table>
+</div>
   <div class="ux-pagination-parent">
     <div class="ux-pagination-numbers">
       
 
 <p class="paginator">
 
-0 Queue Tokens
+1 Queue Token
 
 
 </p>

@@ -10,7 +10,7 @@
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
 <script src="static/demo/col-filter.js?v=mock3" defer></script>
-<title>Select Scale-Out to view | Demo Agro Ltd Admin</title>
+<title>Select Scale-Out to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
@@ -1351,10 +1351,10 @@
     <h1>Scale-Outs</h1>
   </div>
   <div class="ux-page-header__actions">
-    
-      
-      
-    
+      <a href="scale-out-new.html" class="ux-btn-add">
+        <span class="ux-btn-add__icon" aria-hidden="true">+</span>
+        Add Scale-Out
+      </a>
   </div>
 </div>
 
@@ -1443,13 +1443,88 @@
         
 
         
+<div class="actions">
+    <label>Action: <select name="action" required>
+  <option value="" selected>---------</option>
+  <option value="print_gate_pass">Print Gate Pass</option>
+</select></label><input type="hidden" name="pick_all" value="0" class="select-across">
+    <button type="submit" class="button" title="Run the selected action" name="index" value="0">Go</button>
+        <span class="action-counter" data-actions-icnt="1">0 of 1 selected</span>
+</div>
+<div class="results">
+<table id="result_list">
+<thead>
+<tr>
+<th scope="col" class="action-checkbox-column">
+   <div class="text"><span><input type="checkbox" id="action-toggle" aria-label="Select all objects on this page for an action"></span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_number">
+   <div class="text"><span>TO Number</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_sub_state">
+   <div class="text"><span>TO Sub-state</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-vehicle">
+   <div class="text"><span>Vehicle</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-flow_lane">
+   <div class="text"><span>Flow Lane</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-pc_code">
+   <div class="text"><a href="#" data-demo-missing="1">P.C. Code</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-scale_in_weight">
+   <div class="text"><span>Scale-In Weight</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-empty_scale_in">
+   <div class="text"><span>Empty (In)</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-scale_out_weight">
+   <div class="text"><span>Scale-Out Weight</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-empty_scale_out">
+   <div class="text"><a href="#" data-demo-missing="1">Empty (Out)</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-net_weight">
+   <div class="text"><span>Net Weight</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-scale_out_at sorted descending">
+   <div class="sortoptions">
+     <a class="sortremove" href="#" data-demo-missing="1" title="Remove from sorting"></a>
+     <a href="#" data-demo-missing="1" class="toggle descending" title="Toggle sorting"></a>
+   </div>
+   <div class="text"><a href="#" data-demo-missing="1">Scale out at</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-created_by">
+   <div class="text"><a href="#" data-demo-missing="1">Created by</a></div>
+   <div class="clear"></div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-poi="POI-0001"><td class="action-checkbox"><input type="checkbox" name="_picked" value="3d9a7f15-2c8e-4b61-a0f4-8e5d1c6b2a47" class="action-select" aria-label="Select this object for an action - Scale-Out net=0.125 MT @ 2026-08-20 03:40"></td><th class="field-to_number"><a href="scale-out-1.html">TO-20260819-0002</a></th><td class="field-to_sub_state">—</td><td class="field-vehicle">Bhola-Kha-22-7789</td><td class="field-flow_lane"><span class="ux-badge ux-badge--danger"><i class="bi bi-box-arrow-in-left" style="font-size:10px;"></i> RM Inbound</span></td><td class="field-pc_code">480512</td><td class="field-scale_in_weight">3.420 MT (3,420 kg)</td><td class="field-empty_scale_in"><img src="static/app/img/icon-yes.svg" alt="True"></td><td class="field-scale_out_weight">3.545 MT (3,545 kg)</td><td class="field-empty_scale_out"><img src="static/app/img/icon-no.svg" alt="False"></td><td class="field-net_weight">0.125 MT (125 kg)</td><td class="field-scale_out_at nowrap">Aug. 20, 2026, 9:40 a.m.</td><td class="field-created_by nowrap">Demo Admin &lt;admin@example.com&gt;</td></tr>
+</tbody>
+</table>
+</div>
   <div class="ux-pagination-parent">
     <div class="ux-pagination-numbers">
       
 
 <p class="paginator">
 
-0 Scale-Outs
+1 Scale-Out
 
 
 </p>

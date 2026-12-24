@@ -7108,3 +7108,35 @@ th[data-ux-poi-filter] > .text { display: inline-flex; align-items: center; gap:
   background: url("../img/icon-addlink.svg") 0 1px / 13px 13px no-repeat;
   padding-left: 18px;
 }
+
+.ux-scale-picker { display: flex; align-items: center; flex-wrap: wrap; }
+.ux-scale-form input.vTextField[type="text"] { width: 260px; max-width: 100%; }
+.ux-scale-context { display: block; width: fit-content; margin: 8px 0 4px; }
+.ux-scale-context__card {
+  width: 330px;
+  padding: 20px 24px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px 0 rgba(18, 32, 86, 0.07);
+  font-size: 13px;
+  line-height: 19.5px;
+  color: #1f2937;
+}
+.ux-scale-context__header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 8px; }
+.ux-scale-context__title { font-size: 15px; font-weight: 600; line-height: 22.5px; color: #111827; }
+.ux-scale-context__meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 16px; color: #4b5563; }
+.ux-scale-context__rows { margin: 0; padding: 0 10px; }
+.ux-scale-context__row { display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; padding: 8px 0; border-top: 1px solid #e5e7eb; }
+.ux-scale-context__row dt { font-weight: 500; line-height: 20px; color: #6b7280; }
+.ux-scale-context__row dd { margin: 0; font-weight: 600; line-height: 20px; color: #111827; }
+[data-theme="dark"] .ux-scale-context__card { background: var(--ux-grey-100, #1f2433); border-color: var(--ux-grey-300, #374151); color: inherit; }
+[data-theme="dark"] .ux-scale-context__title,
+[data-theme="dark"] .ux-scale-context__row dd { color: inherit; }
+[data-theme="dark"] .ux-scale-context__meta,
+[data-theme="dark"] .ux-scale-context__row dt { color: var(--ux-grey-600, #9ca3af); }
+[data-theme="dark"] .ux-scale-context__row { border-top-color: var(--ux-grey-300, #374151); }
+.field-scale_out_context_panel .flex-container { display: block; }
+.field-scale_out_context_panel .readonly { display: inline-block; padding: 6px 0; }
+.field-scale_out_context_panel .flex-container > label { line-height: 19.5px; }
+.field-scale_out_context_panel .flex-container > label::after { display: none; }

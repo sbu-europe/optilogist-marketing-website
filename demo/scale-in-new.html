@@ -9,18 +9,21 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
-<script src="static/demo/col-filter.js?v=mock3" defer></script>
-<title>Select Scale-In to view | Demo Agro Ltd Admin</title>
+<script src="static/demo/scale-forms.js?v=mock3" defer></script>
+<title>Add Scale-In | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
   <link rel="stylesheet" href="static/app/css/side-nav.css">
   <script src="static/app/js/side-nav.js" defer></script>
+  <script src="static/app/i18n.js"></script>
 
 
   
   
-  <link rel="stylesheet" href="static/app/css/listings.css">
+  <link rel="stylesheet" href="static/app/css/forms.css">
+<link href="static/app/css/vendor/select2/select2.min.css" media="screen" rel="stylesheet">
+<link href="static/app/css/autocomplete.css" media="screen" rel="stylesheet">
   
   
   
@@ -136,6 +139,7 @@
 
 
 <script src="static/app/js/vendor/jquery/jquery.min.js"></script>
+<script src="static/app/js/vendor/select2/select2.full.min.js"></script>
 <script src="static/app/js/jquery.init.js"></script>
 <script src="static/app/js/core.js"></script>
 <script src="static/app/js/widgets/related-lookups.js"></script>
@@ -270,7 +274,7 @@
 <meta name="robots" content="NONE,NOARCHIVE">
 </head>
 
-<body class=" app-operations model-weighin change-list"
+<body class=" app-operations model-weighin change-form"
   data-admin-utc-offset="21600">
 <a href="#content-start" class="skip-to-content-link">Skip to main content</a>
 
@@ -1060,7 +1064,7 @@
           </ul>
         </div>
       
-        <div class="ux-nav-group" data-app="portal-scaling">
+        <div class="ux-nav-group ux-nav-group--active" data-app="portal-scaling">
           <button
             class="ux-nav-group-header"
             aria-expanded="false"
@@ -1075,8 +1079,8 @@
           </button>
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
-              <li class="ux-nav-item" data-label="scale-in">
-                <a href="scale-in-new.html" class="ux-nav-link" data-nav-id="n36">
+              <li class="ux-nav-item ux-nav-item--active" data-label="scale-in">
+                <a href="scale-in-new.html" class="ux-nav-link" data-nav-id="n36" aria-current="page">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Scale-In</span>
                 </a>
@@ -1324,235 +1328,81 @@
           
         
         
-        <div id="content" class="">
-          
-  
+        <div id="content" class="colM">
   <nav aria-label="Breadcrumbs" class="ux-breadcrumbs">
-    
 <div class="breadcrumbs">
   <a href="dashboard.html">Home</a>
-  
-    &rsaquo; Scale-Ins
-  
+  &rsaquo; <a href="scale-ins.html">Scale-Ins</a>
+  &rsaquo; Add Scale-In
 </div>
-
   </nav>
-  
-
-          
-          
-          
   <div id="content-main">
-    
 <div class="ux-page-header">
   <div class="ux-page-header__title">
-    <h1>Scale-Ins</h1>
-  </div>
-  <div class="ux-page-header__actions">
-    
-      
-      
-    
+    <a href="scale-ins.html" class="ux-page-header__back" title="Back to list">
+      <i class="bi bi-arrow-left"></i>
+    </a>
+    <h1>Add Scale-In</h1>
   </div>
 </div>
-
-
-    
-    <div class="module filtered" id="listing">
-      <div class="listing-form-container">
-        
-
-<div id="toolbar">
-  <form id="listing-search" method="get" class="ux-has-poi">
-
-    <div class="ux-toolbar-field ux-toolbar-field--search">
-      <label for="searchbar" class="ux-toolbar-label">Search</label>
-      <div class="ux-search-wrap">
-      
-      <i class="bi bi-search ux-search-icon"></i>
-
-      <input
-        type="text"
-        name="q"
-        value=""
-        id="searchbar"
-        class="ux-search-input"
-        placeholder="Search…"
-        autocomplete="off"
-        spellcheck="false"
-        
-      >
-
-      
-      
-
-      
-      <input type="submit" value="Search" class="ux-search-submit">
-    </div>
-    </div>
-    <div class="ux-toolbar-field ux-toolbar-poi" data-ux-poi-toolbar="POI"></div>
-
-    
-    
-
-    
-    
-
-  </form>
-
-  
-</div>
-
-
-        
-
-        <form id="listing-form" method="post" novalidate>        
-
-        
-  
-  <div
-    class="ux-selection-toolbar"
-    id="ux-selection-toolbar"
-    hidden
-  >
-    <span class="ux-selection-count">
-      <span class="ux-selection-count-badge" id="ux-selected-badge">0</span>
-      <span id="ux-selected-count">0</span>
-      selected
-    </span>
-
-    <div class="ux-toolbar-actions" id="ux-toolbar-actions">
-      
-    </div>
-
-    <button type="button" class="ux-clear-selection" id="ux-clear-selection">
-      <i class="bi bi-x"></i>
-      Clear
-    </button>
-  </div>
-
-  
-          
-          
-
-
-
-          
-        
-
-        
-  <div class="ux-pagination-parent">
-    <div class="ux-pagination-numbers">
-      
-
-<p class="paginator">
-
-0 Scale-Ins
-
-
-</p>
-
-    </div>
-    <div class="ux-pagination-controls">
-      <form method="get" class="per-page-selector" id="ux-per-page-form">
-        
-
-        <label for="per-page-select" class="per-page-selector__label">
-          Rows per page:
-        </label>
-        <select
-          id="per-page-select"
-          name="per_page"
-          class="per-page-selector__select"
-        >
-          
-            <option value="15" >
-              15
-            </option>
-          
-            <option value="25" selected>
-              25
-            </option>
-          
-            <option value="50" >
-              50
-            </option>
-          
-            <option value="100" >
-              100
-            </option>
-          
-            <option value="200" >
-              200
-            </option>
-          
-        </select>
-      </form>
-    </div>
-  </div>
-
-        </form>
-      </div>
-      
-        
-          <div id="listing-filter">
-            <h2>Filter</h2>
-            <div id="listing-filter-extra-actions">
-              <h3>
-                <a href="#" data-demo-missing="1" class="viewlink">Show counts</a>
-              </h3>
-              
+<form method="post" id="scale-in-form" class="ux-scale-form" novalidate>
+    <div>
+      <fieldset class="module aligned">
+        <h2 class="fieldset-heading">Active Visit</h2>
+        <div class="description">Select the active gate-in visit for this vehicle. Only visits at your assigned site that are ready for scale-in are shown.</div>
+        <div class="form-row field-gate_visit_session">
+          <div>
+            <div class="flex-container">
+              <label class="required" for="id_gate_visit_session">Active visit (TO / vehicle) <span class="required-asterisk" style="color: #dc2626;" aria-label="required field" title="required field">*</span>:</label>
+              <div class="ux-scale-picker">
+              <select name="gate_visit_session" class="vRequiredField" required aria-required="true" aria-describedby="id_gate_visit_session_helptext" id="id_gate_visit_session" data-ux-scale-pick="1">
+                <option value="" selected>---------</option>
+              </select>
+              <a href="#" data-demo-missing="1" role="button" class="ux-qr-scan-btn"><i class="bi bi-qr-code-scan" aria-hidden="true"></i><span>Scan QR</span></a>
+              </div>
             </div>
-            
-<details data-filter-title="scale in at" open>
-  <summary>
-     By scale in at 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="#" data-demo-missing="1">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="is empty vehicle" open>
-  <summary>
-     By is empty vehicle 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="#" data-demo-missing="1">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Yes</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No</a></li>
-  
-  </ul>
-</details>
-
+            <div class="help" id="id_gate_visit_session_helptext">
+              <div>Select the active gate-in visit for this vehicle. Only eligible visits are shown.</div>
+            </div>
           </div>
-        
-      
+        </div>
+      </fieldset>
+      <fieldset class="module aligned">
+        <h2 class="fieldset-heading">Weight &amp; P.C. Code</h2>
+        <div class="form-row field-pc_code">
+          <div>
+            <div class="flex-container">
+              <label class="required" for="id_pc_code">P.C. Code <span class="required-asterisk" style="color: #dc2626;" aria-label="required field" title="required field">*</span>:</label>
+              <input type="text" name="pc_code" class="vTextField vRequiredField" maxlength="50" required aria-required="true" id="id_pc_code">
+            </div>
+          </div>
+        </div>
+        <div class="form-row field-weight_kg">
+          <div>
+            <div class="flex-container">
+              <label class="required" for="id_weight_kg">Weight (kg) <span class="required-asterisk" style="color: #dc2626;" aria-label="required field" title="required field">*</span>:</label>
+              <input type="number" name="weight_kg" min="0" step="0.01" class="vRequiredField" required aria-required="true" aria-describedby="id_weight_kg_helptext" id="id_weight_kg">
+            </div>
+            <div class="help" id="id_weight_kg_helptext">
+              <div>Enter weighbridge weight in kilograms. Zero is allowed. Stored as MT (÷ 1000).</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-row field-is_empty_vehicle">
+          <div>
+            <div class="flex-container checkbox-row">
+              <input type="checkbox" name="is_empty_vehicle" id="id_is_empty_vehicle"><label class="vCheckboxLabel" for="id_is_empty_vehicle">Is empty vehicle</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <div class="submit-row">
+        <a href="scale-ins.html" class="ux-btn-secondary ux-btn-cancel">Cancel</a>
+        <input type="submit" value="Save" class="default ux-btn-save" name="_save">
+      </div>
     </div>
-  </div>
-
-          
+</form>
+</div>
           <br class="clear">
         </div>
         
