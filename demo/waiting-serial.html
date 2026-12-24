@@ -10,7 +10,7 @@
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
 <script src="static/demo/col-filter.js?v=mock3" defer></script>
-<title>Select Waiting Serial to view | Demo Agro Ltd Admin</title>
+<title>Select Waiting Serial to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
@@ -1441,13 +1441,48 @@
         
 
         
+<div class="results">
+<table id="result_list" data-demo-edit-missing>
+<thead>
+<tr>
+<th scope="col" class="sortable column-serial_number">
+   <div class="text"><a href="#" data-demo-missing="1">Serial number</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_number">
+   <div class="text"><span>TO Number</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-point">
+   <div class="text"><span>Point</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-issued_at sorted descending">
+   <div class="sortoptions">
+     <a class="sortremove" href="#" data-demo-missing="1" title="Remove from sorting"></a>
+     <a href="#" data-demo-missing="1" class="toggle descending" title="Toggle sorting"></a>
+   </div>
+   <div class="text"><a href="#" data-demo-missing="1">Issued at</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-issued_by">
+   <div class="text"><a href="#" data-demo-missing="1">Issued by</a></div>
+   <div class="clear"></div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-poi="POI-0001"><th class="field-serial_number"><a href="#" data-demo-missing="1" tabindex="-1" aria-hidden="true"></a><a href="waiting-serial-1.html">POI-0001-load-bhola-20260820-001</a></th><td class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0002</a></td><td class="field-point">load-bhola — Load-Bhola (Bhola Hub)</td><td class="field-issued_at nowrap">Aug. 20, 2026, 9:05 a.m.</td><td class="field-issued_by nowrap">Demo Admin &lt;admin@example.com&gt;</td></tr>
+</tbody>
+</table>
+</div>
   <div class="ux-pagination-parent">
     <div class="ux-pagination-numbers">
       
 
 <p class="paginator">
 
-0 Waiting Serials
+1 Waiting Serial
 
 
 </p>
