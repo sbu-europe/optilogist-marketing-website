@@ -10,12 +10,13 @@
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
 <script src="static/demo/col-filter.js?v=mock3" defer></script>
-<title>Select Unload Event to view | Demo Agro Ltd Admin</title>
+<title>Select Unload Event to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
   <link rel="stylesheet" href="static/app/css/side-nav.css">
   <script src="static/app/js/side-nav.js" defer></script>
+  <script src="static/app/i18n.js"></script>
 
 
   
@@ -1349,10 +1350,10 @@
     <h1>Unload Events</h1>
   </div>
   <div class="ux-page-header__actions">
-    
-      
-      
-    
+      <a href="unloading-new.html" class="ux-btn-add">
+        <span class="ux-btn-add__icon" aria-hidden="true">+</span>
+        Add Unload Event
+      </a>
   </div>
 </div>
 
@@ -1495,88 +1496,6 @@
       </div>
       
         
-          <div id="listing-filter">
-            <h2>Filter</h2>
-            <div id="listing-filter-extra-actions">
-              <h3>
-                <a href="#" data-demo-missing="1" class="viewlink">Show counts</a>
-              </h3>
-              
-            </div>
-            
-<details data-filter-title="start datetime" open>
-  <summary>
-     By start datetime 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="unloading.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="end datetime" open>
-  <summary>
-     By end datetime 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="unloading.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Has date</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="cancelled by resample" open>
-  <summary>
-     By cancelled by resample 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="unloading.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Yes</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No</a></li>
-  
-  </ul>
-</details>
-
-          </div>
         
       
     </div>

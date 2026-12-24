@@ -10,12 +10,13 @@
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
 <script src="static/demo/col-filter.js?v=mock3" defer></script>
-<title>Select Load Event to view | Demo Agro Ltd Admin</title>
+<title>Select Load Event to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
   <link rel="stylesheet" href="static/app/css/side-nav.css">
   <script src="static/app/js/side-nav.js" defer></script>
+  <script src="static/app/i18n.js"></script>
 
 
   
@@ -1349,10 +1350,10 @@
     <h1>Load Events</h1>
   </div>
   <div class="ux-page-header__actions">
-    
-      
-      
-    
+      <a href="loading-new.html" class="ux-btn-add">
+        <span class="ux-btn-add__icon" aria-hidden="true">+</span>
+        Add Load Event
+      </a>
   </div>
 </div>
 
@@ -1441,13 +1442,52 @@
         
 
         
+<div class="actions">
+    <label>Action: <select name="action" required>
+  <option value="" selected>---------</option>
+  <option value="print_delivery_challan">Print Delivery Challan</option>
+</select></label><input type="hidden" name="pick_all" value="0" class="select-across">
+    <button type="submit" class="button" title="Run the selected action" name="index" value="0">Go</button>
+        <span class="action-counter" data-actions-icnt="1">0 of 1 selected</span>
+</div>
+<div class="results">
+<table id="result_list">
+<thead>
+<tr>
+<th scope="col" class="action-checkbox-column">
+   <div class="text"><span><input type="checkbox" id="action-toggle" aria-label="Select all objects on this page for an action"></span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_number">
+   <div class="text"><span>TO Number</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_sub_state">
+   <div class="text"><span>TO Sub-state</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-vehicle">
+   <div class="text"><span>Vehicle</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-yard_points">
+   <div class="text"><span>Yard points</span></div>
+   <div class="clear"></div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-poi="POI-0001"><td class="action-checkbox"><input type="checkbox" name="_picked" value="5f0c2a7e-91b3-4d6a-8e24-7a3b9c1d0e58" class="action-select" aria-label="Select this object for an action - LoadEvent TO-20260819-0002 @ 2026-08-20 03:15"></td><th class="field-to_number"><a href="loading-1.html">TO-20260819-0002</a></th><td class="field-to_sub_state">—</td><td class="field-vehicle">Bhola-Kha-22-7789</td><td class="field-yard_points">1/1</td></tr>
+</tbody>
+</table>
+</div>
   <div class="ux-pagination-parent">
     <div class="ux-pagination-numbers">
       
 
 <p class="paginator">
 
-0 Load Events
+1 Load Event
 
 
 </p>
@@ -1495,70 +1535,6 @@
       </div>
       
         
-          <div id="listing-filter">
-            <h2>Filter</h2>
-            <div id="listing-filter-extra-actions">
-              <h3>
-                <a href="#" data-demo-missing="1" class="viewlink">Show counts</a>
-              </h3>
-              
-            </div>
-            
-<details data-filter-title="start datetime" open>
-  <summary>
-     By start datetime 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="loading.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="end datetime" open>
-  <summary>
-     By end datetime 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="loading.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Has date</a></li>
-  
-  </ul>
-</details>
-
-          </div>
         
       
     </div>
