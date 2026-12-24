@@ -9,6 +9,7 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
+<script src="static/demo/col-filter.js?v=mock3" defer></script>
 <title>Select Scale-Out to view | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
@@ -1364,9 +1365,11 @@
         
 
 <div id="toolbar">
-  <form id="listing-search" method="get">
+  <form id="listing-search" method="get" class="ux-has-poi">
 
-    <div class="ux-search-wrap">
+    <div class="ux-toolbar-field ux-toolbar-field--search">
+      <label for="searchbar" class="ux-toolbar-label">Search</label>
+      <div class="ux-search-wrap">
       
       <i class="bi bi-search ux-search-icon"></i>
 
@@ -1388,6 +1391,8 @@
       
       <input type="submit" value="Search" class="ux-search-submit">
     </div>
+    </div>
+    <div class="ux-toolbar-field ux-toolbar-poi" data-ux-poi-toolbar="POI"></div>
 
     
     
@@ -1501,48 +1506,6 @@
               
             </div>
             
-<details data-filter-title="POI" open>
-  <summary>
-     By POI 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="scale-out.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Aquaculture Site (POI-0018)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Green Field Farm (POI-0014)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Production Unit (POI-0016)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Vendor Office (POI-0017)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Waste Management Unit (POI-0015)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhaluka Hub (POI-0003)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Hub (POI-0001)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0002)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0004)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chottogram Hub (POI-0005)</a></li>
-  
-  </ul>
-</details>
-
 <details data-filter-title="scale out at" open>
   <summary>
      By scale out at 

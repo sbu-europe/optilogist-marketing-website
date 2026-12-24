@@ -1369,9 +1369,11 @@
       <div class="listing-form-container">
 
 <div id="toolbar">
-  <form id="listing-search" method="get">
+  <form id="listing-search" method="get" class="ux-has-label">
 
-    <div class="ux-search-wrap">
+    <div class="ux-toolbar-field ux-toolbar-field--search">
+      <label for="searchbar" class="ux-toolbar-label">Search</label>
+      <div class="ux-search-wrap">
       <i class="bi bi-search ux-search-icon"></i>
       <input
         type="text"
@@ -1384,6 +1386,7 @@
         spellcheck="false"
       >
       <input type="submit" value="Search" class="ux-search-submit">
+    </div>
     </div>
 
     <span class="ux-search-count" id="vc-result-count">8 results</span>

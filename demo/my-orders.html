@@ -9,6 +9,7 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
+<script src="static/demo/col-filter.js?v=mock3" defer></script>
 <title>Select My Trip to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
@@ -1357,9 +1358,11 @@
         
 
 <div id="toolbar">
-  <form id="listing-search" method="get">
+  <form id="listing-search" method="get" class="ux-has-poi">
 
-    <div class="ux-search-wrap">
+    <div class="ux-toolbar-field ux-toolbar-field--search">
+      <label for="searchbar" class="ux-toolbar-label">Search</label>
+      <div class="ux-search-wrap">
       
       <i class="bi bi-search ux-search-icon"></i>
 
@@ -1369,7 +1372,7 @@
         value=""
         id="searchbar"
         class="ux-search-input"
-        placeholder="Search…"
+        placeholder="Search by TO number or driver&#x27;s name"
         autocomplete="off"
         spellcheck="false"
         
@@ -1381,6 +1384,9 @@
       
       <input type="submit" value="Search" class="ux-search-submit">
     </div>
+    </div>
+    <div class="ux-toolbar-field ux-toolbar-poi" data-ux-poi-toolbar="Pickup POI" data-ux-poi-column="source_poi_name"></div>
+    <div class="ux-toolbar-field ux-toolbar-poi" data-ux-poi-toolbar="Drop POI" data-ux-poi-column="destination_poi_name"></div>
 
     
     
@@ -1490,28 +1496,28 @@
 <tbody>
 
 
-<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260820-0001</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--in-progress"><i class="bi bi-truck " style="font-size:10px;"></i>Ready for Dispatch</span></td><td class="field-source_poi_name">Bhola Hub</td><td class="field-destination_poi_name">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Oct. 8, 2026, 12:13 p.m.</td></tr>
+<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260820-0001</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--in-progress"><i class="bi bi-truck " style="font-size:10px;"></i>Ready for Dispatch</span></td><td class="field-source_poi_name" data-poi="POI-0001">Bhola Hub</td><td class="field-destination_poi_name" data-poi="POI-0002">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Oct. 8, 2026, 12:13 p.m.</td></tr>
 
 
-<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260827-0001</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--neutral"><i class="bi bi-circle " style="font-size:10px;"></i>under_planning</span></td><td class="field-source_poi_name">Chottogram Hub</td><td class="field-destination_poi_name">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 27, 2026, 8:36 p.m.</td></tr>
+<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260827-0001</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--neutral"><i class="bi bi-circle " style="font-size:10px;"></i>under_planning</span></td><td class="field-source_poi_name" data-poi="POI-0005">Chottogram Hub</td><td class="field-destination_poi_name" data-poi="POI-0002">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 27, 2026, 8:36 p.m.</td></tr>
 
 
-<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260821-0002</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--in-progress"><i class="bi bi-arrow-right " style="font-size:10px;"></i>Driving Towards Source</span></td><td class="field-source_poi_name">Bhola Hub</td><td class="field-destination_poi_name">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 21, 2026, 2:55 p.m.</td></tr>
+<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260821-0002</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--in-progress"><i class="bi bi-arrow-right " style="font-size:10px;"></i>Driving Towards Source</span></td><td class="field-source_poi_name" data-poi="POI-0001">Bhola Hub</td><td class="field-destination_poi_name" data-poi="POI-0002">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 21, 2026, 2:55 p.m.</td></tr>
 
 
-<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260821-0001</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--in-progress"><i class="bi bi-arrow-right " style="font-size:10px;"></i>Driving Towards Source</span></td><td class="field-source_poi_name">Bhola Hub</td><td class="field-destination_poi_name">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 21, 2026, 2:46 p.m.</td></tr>
+<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260821-0001</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--in-progress"><i class="bi bi-arrow-right " style="font-size:10px;"></i>Driving Towards Source</span></td><td class="field-source_poi_name" data-poi="POI-0001">Bhola Hub</td><td class="field-destination_poi_name" data-poi="POI-0002">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 21, 2026, 2:46 p.m.</td></tr>
 
 
-<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0003</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--in-progress"><i class="bi bi-arrow-right " style="font-size:10px;"></i>Driving Towards Source</span></td><td class="field-source_poi_name">Bhola Hub</td><td class="field-destination_poi_name">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 19, 2026, 8:10 p.m.</td></tr>
+<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0003</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--in-progress"><i class="bi bi-arrow-right " style="font-size:10px;"></i>Driving Towards Source</span></td><td class="field-source_poi_name" data-poi="POI-0001">Bhola Hub</td><td class="field-destination_poi_name" data-poi="POI-0002">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 19, 2026, 8:10 p.m.</td></tr>
 
 
-<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0002</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--neutral"><i class="bi bi-lock " style="font-size:10px;"></i>Closed</span></td><td class="field-source_poi_name">Bhola Hub</td><td class="field-destination_poi_name">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 19, 2026, 7:55 p.m.</td></tr>
+<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0002</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--neutral"><i class="bi bi-lock " style="font-size:10px;"></i>Closed</span></td><td class="field-source_poi_name" data-poi="POI-0001">Bhola Hub</td><td class="field-destination_poi_name" data-poi="POI-0002">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 19, 2026, 7:55 p.m.</td></tr>
 
 
-<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0001</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--approved"><i class="bi bi-person-check " style="font-size:10px;"></i>Assigned</span></td><td class="field-source_poi_name">Bhola Hub</td><td class="field-destination_poi_name">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 19, 2026, 7:42 p.m.</td></tr>
+<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0001</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--approved"><i class="bi bi-person-check " style="font-size:10px;"></i>Assigned</span></td><td class="field-source_poi_name" data-poi="POI-0001">Bhola Hub</td><td class="field-destination_poi_name" data-poi="POI-0002">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 19, 2026, 7:42 p.m.</td></tr>
 
 
-<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0004</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--neutral"><i class="bi bi-circle " style="font-size:10px;"></i>created</span></td><td class="field-source_poi_name">Bhola Hub</td><td class="field-destination_poi_name">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 19, 2026, 6:37 p.m.</td></tr>
+<tr><th class="field-to_number"><a href="#" data-demo-missing="1">TO-20260819-0004</a></th><td class="field-flow_lane_badge"><span class="ux-badge ux-badge--neutral">fg_outbound</span></td><td class="field-tls_status_badge"><span class="ux-badge ux-badge--neutral"><i class="bi bi-circle " style="font-size:10px;"></i>created</span></td><td class="field-source_poi_name" data-poi="POI-0001">Bhola Hub</td><td class="field-destination_poi_name" data-poi="POI-0002">Chittagong Hub</td><td class="field-urgency_badge">normal</td><td class="field-updated_at nowrap">Aug. 19, 2026, 6:37 p.m.</td></tr>
 
 </tbody>
 </table>

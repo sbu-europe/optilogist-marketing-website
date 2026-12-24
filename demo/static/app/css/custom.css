@@ -6903,15 +6903,31 @@ th[data-ux-poi-filter] > .text { display: inline-flex; align-items: center; gap:
 .ux-poi-filter__combo { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--ux-border-color); border-radius: 4px; background: var(--ux-input-bg); color: var(--ux-text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
 .ux-poi-filter__combo:focus-visible, .ux-poi-filter__combo[aria-expanded="true"] { outline: none; border-color: var(--ux-primary); box-shadow: 0 0 0 2px var(--ux-primary-light); }
 .ux-poi-filter__value { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.ux-poi-filter__combo .bi { font-size: 11px; color: var(--ux-text-muted); }
-.ux-poi-filter__dropdown { margin-top: 4px; border: 1px solid var(--ux-border-color); border-radius: 4px; background: var(--ux-card-bg); }
+.ux-poi-filter__combo { position: relative; padding-right: 21px; }
+.ux-poi-filter__arrow { position: absolute; top: 14px; right: 6px; width: 0; height: 0; border-style: solid; border-width: 4.667px 4px 0 4px; border-color: #888 transparent transparent transparent; pointer-events: none; }
+.ux-poi-filter__combo[aria-expanded="true"] .ux-poi-filter__arrow { border-width: 0 4px 4.667px 4px; border-color: transparent transparent #888 transparent; }
+.ux-toolbar-poi .ux-poi-filter__arrow { top: 13.5px; right: 5.5px; }
+.ux-poi-filter__dropdown { position: fixed; top: 0; left: 0; z-index: 1010; border: 1px solid var(--ux-border-color); border-radius: 4px; background: var(--ux-card-bg); box-shadow: var(--ux-shadow-md); }
 .ux-poi-filter__search { display: block; width: calc(100% - 12px); margin: 6px; height: 30px; padding: 0 8px; border: 1px solid var(--ux-border-color); border-radius: 4px; background: var(--ux-input-bg); color: var(--ux-text); font: inherit; font-size: 13px; box-sizing: border-box; }
 .ux-poi-filter__search:focus { outline: none; border-color: var(--ux-primary); }
-.ux-poi-filter__list { max-height: 220px; margin: 0; padding: 0 0 4px; overflow-y: auto; list-style: none; }
-.ux-poi-filter__option, .ux-poi-filter__none { padding: 6px 10px; color: var(--ux-text); font-size: 13px; white-space: nowrap; }
+.ux-poi-filter__list { max-height: 220px; margin: 0; padding: 0 0 4px; overflow-x: hidden; overflow-y: auto; list-style: none; }
+.ux-poi-filter__option, .ux-poi-filter__none { padding: 6px 10px; color: var(--ux-text); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
 .ux-poi-filter__option { cursor: pointer; }
+.ux-poi-filter__code { white-space: nowrap; }
 .ux-poi-filter__option.is-selected { font-weight: 600; }
 .ux-poi-filter__option.is-highlighted { background: var(--ux-primary); color: #fff; }
 .ux-poi-filter__none { color: var(--ux-text-muted); }
 #result_list tbody tr.ux-col-filter-hidden { display: none; }
 .ux-col-filter-empty td { padding: 16px; color: var(--ux-text-muted); text-align: center; }
+
+/* POI filter next to the search box */
+#toolbar #listing-search.ux-has-poi, #toolbar #listing-search.ux-has-label { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+#toolbar #listing-search.ux-has-label { align-items: center; }
+.ux-toolbar-field { display: flex; flex-direction: column; gap: 3px; }
+.ux-toolbar-field--search { flex: 1 1 240px; min-width: 200px; max-width: 400px; }
+.ux-toolbar-field--search .ux-search-wrap { flex: none; width: 100%; max-width: none; }
+.ux-toolbar-poi { flex: 0 1 220px; min-width: 168px; max-width: 240px; }
+#toolbar .ux-toolbar-label { margin: 0; color: var(--ux-text-muted); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 12px; }
+.ux-toolbar-poi .ux-poi-filter__combo { border: 1.5px solid var(--ux-grey-300); background: #fff; color: var(--ux-grey-900); }
+[data-theme="dark"] .ux-toolbar-poi .ux-poi-filter__combo { background: var(--ux-grey-200); border-color: var(--ux-grey-300); }
+.ux-toolbar-poi .ux-poi-filter__value.is-placeholder { color: var(--ux-text-muted); }
