@@ -10,7 +10,7 @@
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
 <script src="static/demo/col-filter.js?v=mock3" defer></script>
-<title>Select Vehicle Exit (Gate-Out) to view | Demo Agro Ltd Admin</title>
+<title>Select Vehicle Exit (Gate-Out) to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
@@ -895,14 +895,14 @@
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
               <li class="ux-nav-item" data-label="vehicle entry (gate-in)">
-                <a href="gate-entry-new.html" class="ux-nav-link" data-nav-id="n23">
+                <a href="gate-entry-add.html" class="ux-nav-link" data-nav-id="n23">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Entry (Gate-In)</span>
                 </a>
               </li>
             
               <li class="ux-nav-item" data-label="vehicle exit (gate-out)">
-                <a href="gate-exit-new.html" class="ux-nav-link" data-nav-id="n24">
+                <a href="gate-exit-add.html" class="ux-nav-link" data-nav-id="n24">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Exit (Gate-Out)</span>
                 </a>
@@ -1349,10 +1349,10 @@
     <h1>Vehicle Exit (Gate-Out)</h1>
   </div>
   <div class="ux-page-header__actions">
-    
-      
-      
-    
+      <a href="gate-exit-add.html" class="ux-btn-add">
+        <span class="ux-btn-add__icon" aria-hidden="true">+</span>
+        Add Vehicle Exit (Gate-Out)
+      </a>
   </div>
 </div>
 
@@ -1441,13 +1441,60 @@
         
 
         
+<div class="results">
+<table id="result_list">
+<thead>
+<tr>
+<th scope="col" class="column-to_number">
+   <div class="text"><span>TO number</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-vehicle">
+   <div class="text"><a href="#" data-demo-missing="1">Vehicle</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-gate_out_at sorted descending">
+       <div class="sortoptions">
+         <a class="sortremove" href="#" data-demo-missing="1" title="Remove from sorting"></a>
+         <a href="#" data-demo-missing="1" class="toggle descending" title="Toggle sorting"></a>
+       </div>
+   <div class="text"><a href="#" data-demo-missing="1">Gate out at</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-scale_out_completed">
+   <div class="text"><a href="#" data-demo-missing="1">Scale out completed</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-loading_completed">
+   <div class="text"><a href="#" data-demo-missing="1">Loading completed</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-unloading_completed">
+   <div class="text"><a href="#" data-demo-missing="1">Unloading completed</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-qc_not_failed">
+   <div class="text"><a href="#" data-demo-missing="1">Qc not failed</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-created_by">
+   <div class="text"><a href="#" data-demo-missing="1">Created by</a></div>
+   <div class="clear"></div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-poi="POI-0001"><th class="field-to_number"><a href="gate-exit-1.html">TO-20260819-0002</a></th><td class="field-vehicle nowrap">Bhola-Kha-22-7789</td><td class="field-gate_out_at nowrap">Aug. 20, 2026, 9:48 a.m.</td><td class="field-scale_out_completed"><img src="static/app/img/icon-yes.svg" alt="True"></td><td class="field-loading_completed"><img src="static/app/img/icon-yes.svg" alt="True"></td><td class="field-unloading_completed"><img src="static/app/img/icon-unknown.svg" alt="None"></td><td class="field-qc_not_failed"><img src="static/app/img/icon-unknown.svg" alt="None"></td><td class="field-created_by nowrap">Demo Admin &lt;admin@example.com&gt;</td></tr>
+</tbody>
+</table>
+</div>
   <div class="ux-pagination-parent">
     <div class="ux-pagination-numbers">
       
 
 <p class="paginator">
 
-0 Vehicle Exit (Gate-Out)
+1 Vehicle Exit (Gate-Out)
 
 
 </p>

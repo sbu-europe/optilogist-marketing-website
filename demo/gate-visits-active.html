@@ -9,6 +9,7 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
+<script src="static/demo/col-filter.js?v=mock3" defer></script>
 <title>Select Gate Visit Session to view | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
@@ -896,14 +897,14 @@
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
               <li class="ux-nav-item" data-label="vehicle entry (gate-in)">
-                <a href="gate-entry-new.html" class="ux-nav-link" data-nav-id="n23">
+                <a href="gate-entry-add.html" class="ux-nav-link" data-nav-id="n23">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Entry (Gate-In)</span>
                 </a>
               </li>
             
               <li class="ux-nav-item" data-label="vehicle exit (gate-out)">
-                <a href="gate-exit-new.html" class="ux-nav-link" data-nav-id="n24">
+                <a href="gate-exit-add.html" class="ux-nav-link" data-nav-id="n24">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Exit (Gate-Out)</span>
                 </a>
@@ -1395,6 +1396,13 @@
     
     
       <input type="hidden" name="status__exact" value="active">
+    <span class="ux-search-count">
+      0 results
+      &nbsp;
+      <a href="gate-visits.html">
+          (1 total)
+      </a>
+    </span>
     
 
     
@@ -1443,6 +1451,68 @@
         
 
         
+<div class="actions">
+    <label>Action: <select name="action" required>
+  <option value="" selected>---------</option>
+  <option value="export_selected_visits_csv">Export selected visits (CSV)</option>
+</select></label><input type="hidden" name="pick_all" value="0" class="select-across">
+    <button type="submit" class="button" title="Run the selected action" name="index" value="0">Go</button>
+        <span class="action-counter" data-actions-icnt="0">0 of 0 selected</span>
+</div>
+<div class="results">
+<table id="result_list">
+<thead>
+<tr>
+<th scope="col" class="action-checkbox-column">
+   <div class="text"><span><input type="checkbox" id="action-toggle" aria-label="Select all objects on this page for an action"></span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_number">
+   <div class="text"><span>TO</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-vehicle">
+   <div class="text"><a href="#" data-demo-missing="1">Vehicle</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-poi" data-ux-poi-filter="POI">
+   <div class="text"><a href="#" data-demo-missing="1">POI</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-status">
+   <div class="text"><span>Status</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-gate_out_readiness">
+   <div class="text"><span>Gate-out readiness</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-gate_in_time">
+   <div class="text"><span>Gate-in time</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-gate_in_remarks">
+   <div class="text"><span>Gate-in remarks</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-gate_out_time">
+   <div class="text"><span>Gate-out time</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-dwell_time">
+   <div class="text"><span>Dwell time</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-created_by">
+   <div class="text"><a href="#" data-demo-missing="1">Created by</a></div>
+   <div class="clear"></div>
+</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
   <div class="ux-pagination-parent">
     <div class="ux-pagination-numbers">
       

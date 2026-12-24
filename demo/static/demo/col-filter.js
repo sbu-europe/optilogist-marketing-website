@@ -185,12 +185,15 @@
   function applyFilters(table) {
     if (!table || !table.tBodies[0]) return null;
     var tbody = table.tBodies[0];
-    var active = targets.filter(function (t) { return t.table === table && t.code && t.th; });
+    var active = targets.filter(function (t) { return t.table === table && t.code && (t.th || t.rowLevel); });
     var old = tbody.querySelector("tr.ux-col-filter-empty");
     if (old) old.remove();
     var shown = 0;
     Array.prototype.forEach.call(tbody.rows, function (tr) {
-      var ok = active.every(function (t) { return cellMatches(tr.cells[columnIndex(table, t.th)], t.code); });
+      var ok = active.every(function (t) {
+        if (t.th) return cellMatches(tr.cells[columnIndex(table, t.th)], t.code);
+        return !tr.hasAttribute("data-poi") || tr.getAttribute("data-poi") === t.code;
+      });
       tr.classList.toggle("ux-col-filter-hidden", !ok);
       if (ok) shown++;
     });
@@ -281,7 +284,7 @@
     var col = slot.getAttribute("data-ux-poi-column");
     var table = document.getElementById("result_list");
     var th = col && table ? table.querySelector("thead th.column-" + col) : null;
-    var target = { table: table, th: th, code: "" };
+    var target = { table: table, th: th, code: "", rowLevel: !th };
     targets.push(target);
     var id = "ux-poi-toolbar-" + (++uid);
     var lab = el("span", "ux-toolbar-label", title);

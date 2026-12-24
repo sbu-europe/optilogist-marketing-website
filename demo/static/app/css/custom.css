@@ -6931,3 +6931,109 @@ th[data-ux-poi-filter] > .text { display: inline-flex; align-items: center; gap:
 .ux-toolbar-poi .ux-poi-filter__combo { border: 1.5px solid var(--ux-grey-300); background: #fff; color: var(--ux-grey-900); }
 [data-theme="dark"] .ux-toolbar-poi .ux-poi-filter__combo { background: var(--ux-grey-200); border-color: var(--ux-grey-300); }
 .ux-toolbar-poi .ux-poi-filter__value.is-placeholder { color: var(--ux-text-muted); }
+
+/* Gate forms: transport order and visit pickers */
+.ux-gate-form .linked-select.ux-gate-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 4px;
+}
+
+.ux-gate-form .ux-gate-picker .select2-container {
+  width: 420px !important;
+  max-width: 100%;
+}
+
+.ux-qr-scan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  margin-left: 8px;
+  padding: 0 12px;
+  border: 1.33px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ux-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ux-qr-scan-btn:link,
+.ux-qr-scan-btn:visited {
+  color: var(--ux-primary);
+}
+
+.ux-qr-scan-btn:hover,
+.ux-qr-scan-btn:focus-visible {
+  border-color: var(--ux-primary);
+  color: var(--ux-primary);
+  text-decoration: none;
+}
+
+.ux-qr-scan-btn .bi {
+  font-size: 15px;
+}
+
+[data-theme="dark"] .ux-qr-scan-btn {
+  border-color: var(--ux-grey-300);
+  background: var(--ux-grey-200);
+}
+
+.ux-gate-form .field-visit_summary .flex-container {
+  max-width: none;
+  width: 100%;
+}
+
+#gate-entry-form input[type="datetime-local"] {
+  width: 384px;
+  max-width: 100%;
+}
+
+#gate-entry-form textarea#id_remarks {
+  box-sizing: border-box;
+  width: 695px;
+  max-width: 100%;
+  height: 71px;
+  min-height: 0;
+}
+
+#gate-exit-form textarea.vLargeTextField {
+  width: 610px;
+  max-width: 100%;
+}
+
+#gate-entry-form input.vTextField[type="text"] {
+  width: 260px;
+  max-width: 100%;
+}
+
+.ux-fieldset-details > details > summary {
+  display: list-item;
+  list-style-type: disclosure-closed;
+  padding: 8px;
+  background: #417690;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ux-fieldset-details > details[open] > summary {
+  list-style-type: disclosure-open;
+}
+
+.ux-fieldset-details > details > summary > h2.fieldset-heading {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.66px;
+  text-transform: uppercase;
+}
