@@ -9,6 +9,7 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
+<script src="static/demo/col-filter.js?v=mock3" defer></script>
 <title>Select Transport Request to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
@@ -633,10 +634,10 @@
           </button>
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
-              <li class="ux-nav-item" data-label="finished goods">
+              <li class="ux-nav-item" data-label="product requisition">
                 <a href="requisitions.html" class="ux-nav-link" data-nav-id="n2">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
-                  <span class="ux-nav-item-label">Finished Goods</span>
+                  <span class="ux-nav-item-label">Product Requisition</span>
                 </a>
               </li>
             
@@ -758,6 +759,13 @@
                 <a href="transport-requests.html" class="ux-nav-link" data-nav-id="n9">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Transport requests</span>
+                </a>
+              </li>
+            
+              <li class="ux-nav-item" data-label="to proposals">
+                <a href="to-proposals.html" class="ux-nav-link" data-nav-id="n9p">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">TO Proposals</span>
                 </a>
               </li>
             
@@ -889,14 +897,14 @@
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
               <li class="ux-nav-item" data-label="vehicle entry (gate-in)">
-                <a href="gate-entry-new.html" class="ux-nav-link" data-nav-id="n23">
+                <a href="gate-entry-add.html" class="ux-nav-link" data-nav-id="n23">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Entry (Gate-In)</span>
                 </a>
               </li>
             
               <li class="ux-nav-item" data-label="vehicle exit (gate-out)">
-                <a href="gate-exit-new.html" class="ux-nav-link" data-nav-id="n24">
+                <a href="gate-exit-add.html" class="ux-nav-link" data-nav-id="n24">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Exit (Gate-Out)</span>
                 </a>
@@ -1094,6 +1102,31 @@
                 <a href="scale-out.html" class="ux-nav-link" data-nav-id="n39">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Gate Passes</span>
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      
+        <div class="ux-nav-group" data-app="portal-accounts">
+          <button
+            class="ux-nav-group-header"
+            aria-expanded="false"
+            data-group="portal-accounts"
+            type="button"
+          >
+            <span class="ux-nav-group-icon">
+              <i class="bi bi-calculator"></i>
+            </span>
+            <span class="ux-nav-group-label">Accounts</span>
+            <i class="bi bi-chevron-down ux-nav-group-chevron"></i>
+          </button>
+          <ul class="ux-nav-items ux-nav-items--hidden" role="list">
+            
+              <li class="ux-nav-item" data-label="vendor contracts">
+                <a href="vendor-contracts.html" class="ux-nav-link" data-nav-id="n39a">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">Vendor Contracts</span>
                 </a>
               </li>
             
@@ -1334,9 +1367,11 @@
         
 
 <div id="toolbar">
-  <form id="listing-search" method="get">
+  <form id="listing-search" method="get" class="ux-has-label">
 
-    <div class="ux-search-wrap">
+    <div class="ux-toolbar-field ux-toolbar-field--search">
+      <label for="searchbar" class="ux-toolbar-label">Search</label>
+      <div class="ux-search-wrap">
       
       <i class="bi bi-search ux-search-icon"></i>
 
@@ -1357,6 +1392,7 @@
 
       
       <input type="submit" value="Search" class="ux-search-submit">
+    </div>
     </div>
 
     
@@ -1464,12 +1500,12 @@
    <div class="text"><a href="#" data-demo-missing="1">Source pr</a></div>
    <div class="clear"></div>
 </th>
-<th scope="col" class="sortable column-source_poi">
+<th scope="col" class="sortable column-source_poi" data-ux-poi-filter="Source POI">
    
    <div class="text"><a href="#" data-demo-missing="1">Source POI</a></div>
    <div class="clear"></div>
 </th>
-<th scope="col" class="sortable column-destination_poi">
+<th scope="col" class="sortable column-destination_poi" data-ux-poi-filter="Destination POI">
    
    <div class="text"><a href="#" data-demo-missing="1">Destination POI</a></div>
    <div class="clear"></div>
@@ -1494,18 +1530,28 @@
    <div class="text"><span>Create transport order</span></div>
    <div class="clear"></div>
 </th>
+<th scope="col" class="column-linked_proposals_display">
+   
+   <div class="text"><span>TO proposals</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-create_proposal_button">
+   
+   <div class="text"><span>Create TO proposal</span></div>
+   <div class="clear"></div>
+</th>
 </tr>
 </thead>
 <tbody>
 
 
-<tr><td class="action-checkbox"><input type="checkbox" name="_picked" value="34afa5f4-9f24-4dc7-bf06-0e74e4c21908" class="action-select" aria-label="Select this object for an action - TR-FG-20260911-0001"></td><th class="field-tr_number"><a href="transport-requests-1.html">TR-FG-20260911-0001</a></th><td class="field-tr_type">Finished Goods</td><td class="field-status_badge"><span class="ux-badge ux-badge--available-planning" data-ux-can-delete="false"><i class="bi bi-box-arrow-right " style="font-size:10px;"></i>Available for Planning</span></td><td class="field-urgency_badge"><span class="ux-badge ux-badge--urgency-normal"><i class="bi bi-dash-circle " style="font-size:10px;"></i>Normal</span></td><td class="field-source_pr nowrap">PR-FG-20260911-0001</td><td class="field-source_poi nowrap">Chittagong Hub (POI-0002)</td><td class="field-destination_poi nowrap">Bhola Hub (POI-0001)</td><td class="field-delivery_date nowrap">Sept. 11, 2026</td><td class="field-remaining_weight_kg_display">250 kg</td><td class="field-assigned_tos_display"><span style="color:var(--body-quiet-color);font-size:.8rem;">—</span></td><td class="field-create_to_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:var(--ux-primary,#2563eb);color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-plus-circle"></i> Create TO</a></td></tr>
+<tr><td class="action-checkbox"><input type="checkbox" name="_picked" value="34afa5f4-9f24-4dc7-bf06-0e74e4c21908" class="action-select" aria-label="Select this object for an action - TR-FG-20260911-0001"></td><th class="field-tr_number"><a href="transport-requests-1.html">TR-FG-20260911-0001</a></th><td class="field-tr_type">Finished Goods</td><td class="field-status_badge"><span class="ux-badge ux-badge--available-planning" data-ux-can-delete="false"><i class="bi bi-box-arrow-right " style="font-size:10px;"></i>Available for Planning</span></td><td class="field-urgency_badge"><span class="ux-badge ux-badge--urgency-normal"><i class="bi bi-dash-circle " style="font-size:10px;"></i>Normal</span></td><td class="field-source_pr nowrap">PR-FG-20260911-0001</td><td class="field-source_poi nowrap">Chittagong Hub (POI-0002)</td><td class="field-destination_poi nowrap">Bhola Hub (POI-0001)</td><td class="field-delivery_date nowrap">Sept. 11, 2026</td><td class="field-remaining_weight_kg_display">250 kg</td><td class="field-assigned_tos_display"><span style="color:var(--body-quiet-color);font-size:.8rem;">—</span></td><td class="field-create_to_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:var(--ux-primary,#2563eb);color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-plus-circle"></i> Create TO</a></td><td class="field-linked_proposals_display"><span style="color:var(--body-quiet-color);font-size:.8rem;">—</span></td><td class="field-create_proposal_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:#0f766e;color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-file-earmark-plus"></i> Create TO proposal</a></td></tr>
 
 
-<tr><td class="action-checkbox"><input type="checkbox" name="_picked" value="c37f97af-0f52-4420-8787-6045a19ed4fb" class="action-select" aria-label="Select this object for an action - TR-FG-20260821-0001"></td><th class="field-tr_number"><a href="transport-requests-3.html">TR-FG-20260821-0001</a></th><td class="field-tr_type">Finished Goods</td><td class="field-status_badge"><span class="ux-badge ux-badge--partially-allocated" data-ux-can-delete="false"><i class="bi bi-pie-chart " style="font-size:10px;"></i>Partially Allocated</span></td><td class="field-urgency_badge"><span class="ux-badge ux-badge--urgency-normal"><i class="bi bi-dash-circle " style="font-size:10px;"></i>Normal</span></td><td class="field-source_pr nowrap">PR-FG-20260819-0001</td><td class="field-source_poi nowrap">Chottogram Hub (POI-0005)</td><td class="field-destination_poi nowrap">Chittagong Hub (POI-0002)</td><td class="field-delivery_date nowrap">Aug. 20, 2026</td><td class="field-remaining_weight_kg_display">1,000 kg</td><td class="field-assigned_tos_display"><a href="#" data-demo-missing="1" style="font-size:.8rem;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;color:#D97706;"><i class="bi bi-arrow-right-circle"></i> 1 TO</a></td><td class="field-create_to_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:var(--ux-primary,#2563eb);color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-plus-circle"></i> Create TO</a></td></tr>
+<tr><td class="action-checkbox"><input type="checkbox" name="_picked" value="c37f97af-0f52-4420-8787-6045a19ed4fb" class="action-select" aria-label="Select this object for an action - TR-FG-20260821-0001"></td><th class="field-tr_number"><a href="transport-requests-3.html">TR-FG-20260821-0001</a></th><td class="field-tr_type">Finished Goods</td><td class="field-status_badge"><span class="ux-badge ux-badge--partially-allocated" data-ux-can-delete="false"><i class="bi bi-pie-chart " style="font-size:10px;"></i>Partially Allocated</span></td><td class="field-urgency_badge"><span class="ux-badge ux-badge--urgency-normal"><i class="bi bi-dash-circle " style="font-size:10px;"></i>Normal</span></td><td class="field-source_pr nowrap">PR-FG-20260819-0001</td><td class="field-source_poi nowrap">Chottogram Hub (POI-0005)</td><td class="field-destination_poi nowrap">Chittagong Hub (POI-0002)</td><td class="field-delivery_date nowrap">Aug. 20, 2026</td><td class="field-remaining_weight_kg_display">1,000 kg</td><td class="field-assigned_tos_display"><a href="#" data-demo-missing="1" style="font-size:.8rem;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;color:#D97706;"><i class="bi bi-arrow-right-circle"></i> 1 TO</a></td><td class="field-create_to_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:var(--ux-primary,#2563eb);color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-plus-circle"></i> Create TO</a></td><td class="field-linked_proposals_display"><span style="color:var(--body-quiet-color);font-size:.8rem;">—</span></td><td class="field-create_proposal_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:#0f766e;color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-file-earmark-plus"></i> Create TO proposal</a></td></tr>
 
 
-<tr><td class="action-checkbox"><input type="checkbox" name="_picked" value="b97517cc-f3e0-4440-b28c-5835301fefbd" class="action-select" aria-label="Select this object for an action - TR-FG-20260819-0001"></td><th class="field-tr_number"><a href="transport-requests-2.html">TR-FG-20260819-0001</a></th><td class="field-tr_type">Finished Goods</td><td class="field-status_badge"><span class="ux-badge ux-badge--partially-allocated" data-ux-can-delete="false"><i class="bi bi-pie-chart " style="font-size:10px;"></i>Partially Allocated</span></td><td class="field-urgency_badge"><span class="ux-badge ux-badge--urgency-normal"><i class="bi bi-dash-circle " style="font-size:10px;"></i>Normal</span></td><td class="field-source_pr nowrap">PR-FG-20260819-0001</td><td class="field-source_poi nowrap">Bhola Hub (POI-0001)</td><td class="field-destination_poi nowrap">Chittagong Hub (POI-0002)</td><td class="field-delivery_date nowrap">Aug. 20, 2026</td><td class="field-remaining_weight_kg_display">475 kg</td><td class="field-assigned_tos_display"><a href="#" data-demo-missing="1" style="font-size:.8rem;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;color:#D97706;"><i class="bi bi-arrow-right-circle"></i> 7 TOs</a></td><td class="field-create_to_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:var(--ux-primary,#2563eb);color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-plus-circle"></i> Create TO</a></td></tr>
+<tr><td class="action-checkbox"><input type="checkbox" name="_picked" value="b97517cc-f3e0-4440-b28c-5835301fefbd" class="action-select" aria-label="Select this object for an action - TR-FG-20260819-0001"></td><th class="field-tr_number"><a href="transport-requests-2.html">TR-FG-20260819-0001</a></th><td class="field-tr_type">Finished Goods</td><td class="field-status_badge"><span class="ux-badge ux-badge--partially-allocated" data-ux-can-delete="false"><i class="bi bi-pie-chart " style="font-size:10px;"></i>Partially Allocated</span></td><td class="field-urgency_badge"><span class="ux-badge ux-badge--urgency-normal"><i class="bi bi-dash-circle " style="font-size:10px;"></i>Normal</span></td><td class="field-source_pr nowrap">PR-FG-20260819-0001</td><td class="field-source_poi nowrap">Bhola Hub (POI-0001)</td><td class="field-destination_poi nowrap">Chittagong Hub (POI-0002)</td><td class="field-delivery_date nowrap">Aug. 20, 2026</td><td class="field-remaining_weight_kg_display">475 kg</td><td class="field-assigned_tos_display"><a href="#" data-demo-missing="1" style="font-size:.8rem;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;color:#D97706;"><i class="bi bi-arrow-right-circle"></i> 7 TOs</a></td><td class="field-create_to_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:var(--ux-primary,#2563eb);color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-plus-circle"></i> Create TO</a></td><td class="field-linked_proposals_display"><a href="to-proposals.html" style="font-size:.8rem;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;color:#D97706;"><i class="bi bi-arrow-right-circle"></i> 2 TO PRs</a></td><td class="field-create_proposal_button"><a href="#" data-demo-missing="1" class="ux-btn-save" style="padding:.25rem .6rem;font-size:.8rem;background:#0f766e;color:#fff;border-radius:4px;text-decoration:none;white-space:nowrap;"><i class="bi bi-file-earmark-plus"></i> Create TO proposal</a></td></tr>
 
 </tbody>
 </table>
@@ -1596,7 +1642,7 @@
     <a href="#" data-demo-missing="1">Finished Goods</a></li>
   
     <li>
-    <a href="#" data-demo-missing="1">Port Consignment</a></li>
+    <a href="#" data-demo-missing="1">Port Consignments</a></li>
   
   </ul>
 </details>

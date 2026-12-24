@@ -9,17 +9,21 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
-<title>Select Load Event to view | Demo Agro Ltd Admin</title>
+<script src="static/demo/load-forms.js?v=mock3" defer></script>
+<title>Add Load Event | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
   <link rel="stylesheet" href="static/app/css/side-nav.css">
   <script src="static/app/js/side-nav.js" defer></script>
+  <script src="static/app/i18n.js"></script>
 
 
   
   
-  <link rel="stylesheet" href="static/app/css/listings.css">
+  <link rel="stylesheet" href="static/app/css/forms.css">
+<link href="static/app/css/vendor/select2/select2.min.css" media="screen" rel="stylesheet">
+<link href="static/app/css/autocomplete.css" media="screen" rel="stylesheet">
   
   
   
@@ -135,6 +139,7 @@
 
 
 <script src="static/app/js/vendor/jquery/jquery.min.js"></script>
+<script src="static/app/js/vendor/select2/select2.full.min.js"></script>
 <script src="static/app/js/jquery.init.js"></script>
 <script src="static/app/js/core.js"></script>
 <script src="static/app/js/widgets/related-lookups.js"></script>
@@ -269,7 +274,7 @@
 <meta name="robots" content="NONE,NOARCHIVE">
 </head>
 
-<body class=" app-operations model-loadrecord change-list"
+<body class=" app-operations model-loadrecord change-form"
   data-admin-utc-offset="21600">
 <a href="#content-start" class="skip-to-content-link">Skip to main content</a>
 
@@ -631,10 +636,10 @@
           </button>
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
-              <li class="ux-nav-item" data-label="finished goods">
+              <li class="ux-nav-item" data-label="product requisition">
                 <a href="requisitions.html" class="ux-nav-link" data-nav-id="n2">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
-                  <span class="ux-nav-item-label">Finished Goods</span>
+                  <span class="ux-nav-item-label">Product Requisition</span>
                 </a>
               </li>
             
@@ -756,6 +761,13 @@
                 <a href="transport-requests.html" class="ux-nav-link" data-nav-id="n9">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Transport requests</span>
+                </a>
+              </li>
+            
+              <li class="ux-nav-item" data-label="to proposals">
+                <a href="to-proposals.html" class="ux-nav-link" data-nav-id="n9p">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">TO Proposals</span>
                 </a>
               </li>
             
@@ -887,14 +899,14 @@
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
               <li class="ux-nav-item" data-label="vehicle entry (gate-in)">
-                <a href="gate-entry-new.html" class="ux-nav-link" data-nav-id="n23">
+                <a href="gate-entry-add.html" class="ux-nav-link" data-nav-id="n23">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Entry (Gate-In)</span>
                 </a>
               </li>
             
               <li class="ux-nav-item" data-label="vehicle exit (gate-out)">
-                <a href="gate-exit-new.html" class="ux-nav-link" data-nav-id="n24">
+                <a href="gate-exit-add.html" class="ux-nav-link" data-nav-id="n24">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Exit (Gate-Out)</span>
                 </a>
@@ -1098,6 +1110,31 @@
           </ul>
         </div>
       
+        <div class="ux-nav-group" data-app="portal-accounts">
+          <button
+            class="ux-nav-group-header"
+            aria-expanded="false"
+            data-group="portal-accounts"
+            type="button"
+          >
+            <span class="ux-nav-group-icon">
+              <i class="bi bi-calculator"></i>
+            </span>
+            <span class="ux-nav-group-label">Accounts</span>
+            <i class="bi bi-chevron-down ux-nav-group-chevron"></i>
+          </button>
+          <ul class="ux-nav-items ux-nav-items--hidden" role="list">
+            
+              <li class="ux-nav-item" data-label="vendor contracts">
+                <a href="vendor-contracts.html" class="ux-nav-link" data-nav-id="n39a">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">Vendor Contracts</span>
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      
         <div class="ux-nav-group" data-app="portal-fleet-operations">
           <button
             class="ux-nav-group-header"
@@ -1291,285 +1328,90 @@
           
         
         
-        <div id="content" class="">
-          
-  
+        <div id="content" class="colM">
   <nav aria-label="Breadcrumbs" class="ux-breadcrumbs">
-    
 <div class="breadcrumbs">
   <a href="dashboard.html">Home</a>
-  
-    &rsaquo; Load Events
-  
+  &rsaquo; <a href="loading.html">Load Events</a>
+  &rsaquo; Add Load Event
 </div>
-
   </nav>
-  
-
-          
-          
-          
   <div id="content-main">
-    
 <div class="ux-page-header">
   <div class="ux-page-header__title">
-    <h1>Load Events</h1>
-  </div>
-  <div class="ux-page-header__actions">
-    
-      
-      
-    
+    <a href="loading.html" class="ux-page-header__back" title="Back to list">
+      <i class="bi bi-arrow-left"></i>
+    </a>
+    <h1>Add Load Event</h1>
   </div>
 </div>
-
-
-    
-    <div class="module filtered" id="listing">
-      <div class="listing-form-container">
-        
-
-<div id="toolbar">
-  <form id="listing-search" method="get">
-
-    <div class="ux-search-wrap">
-      
-      <i class="bi bi-search ux-search-icon"></i>
-
-      <input
-        type="text"
-        name="q"
-        value=""
-        id="searchbar"
-        class="ux-search-input"
-        placeholder="Search…"
-        autocomplete="off"
-        spellcheck="false"
-        
-      >
-
-      
-      
-
-      
-      <input type="submit" value="Search" class="ux-search-submit">
-    </div>
-
-    
-    
-
-    
-    
-
-  </form>
-
-  
-</div>
-
-
-        
-
-        <form id="listing-form" method="post" novalidate>        
-
-        
-  
-  <div
-    class="ux-selection-toolbar"
-    id="ux-selection-toolbar"
-    hidden
-  >
-    <span class="ux-selection-count">
-      <span class="ux-selection-count-badge" id="ux-selected-badge">0</span>
-      <span id="ux-selected-count">0</span>
-      selected
-    </span>
-
-    <div class="ux-toolbar-actions" id="ux-toolbar-actions">
-      
-    </div>
-
-    <button type="button" class="ux-clear-selection" id="ux-clear-selection">
-      <i class="bi bi-x"></i>
-      Clear
-    </button>
-  </div>
-
-  
-          
-          
-
-
-
-          
-        
-
-        
-  <div class="ux-pagination-parent">
-    <div class="ux-pagination-numbers">
-      
-
-<p class="paginator">
-
-0 Load Events
-
-
-</p>
-
-    </div>
-    <div class="ux-pagination-controls">
-      <form method="get" class="per-page-selector" id="ux-per-page-form">
-        
-
-        <label for="per-page-select" class="per-page-selector__label">
-          Rows per page:
-        </label>
-        <select
-          id="per-page-select"
-          name="per_page"
-          class="per-page-selector__select"
-        >
-          
-            <option value="15" >
-              15
-            </option>
-          
-            <option value="25" selected>
-              25
-            </option>
-          
-            <option value="50" >
-              50
-            </option>
-          
-            <option value="100" >
-              100
-            </option>
-          
-            <option value="200" >
-              200
-            </option>
-          
-        </select>
-      </form>
-    </div>
-  </div>
-
-        </form>
-      </div>
-      
-        
-          <div id="listing-filter">
-            <h2>Filter</h2>
-            <div id="listing-filter-extra-actions">
-              <h3>
-                <a href="#" data-demo-missing="1" class="viewlink">Show counts</a>
-              </h3>
-              
+<form method="post" id="load-event-form" class="ux-ld-form" novalidate>
+    <div>
+      <fieldset class="module aligned">
+        <h2 class="fieldset-heading">Your bay</h2>
+        <div class="description">Scan the delivery challan QR or pick your loading point, then click a row in the queue (serial order).</div>
+        <div class="form-row field-scan_transport_order">
+          <div>
+            <div class="flex-container">
+              <label>Scan transport order:</label>
+              <div class="readonly"><a href="#" data-demo-missing="1" role="button" class="ux-qr-scan-btn ux-qr-scan-btn--soft"><i class="bi bi-qr-code-scan" aria-hidden="true"></i><span>Scan QR</span></a></div>
             </div>
-            
-<details data-filter-title="POI" open>
-  <summary>
-     By POI 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="loading.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Aquaculture Site (POI-0018)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Green Field Farm (POI-0014)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Production Unit (POI-0016)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Vendor Office (POI-0017)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Waste Management Unit (POI-0015)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhaluka Hub (POI-0003)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Hub (POI-0001)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0002)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0004)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chottogram Hub (POI-0005)</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="start datetime" open>
-  <summary>
-     By start datetime 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="loading.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="end datetime" open>
-  <summary>
-     By end datetime 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="loading.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Has date</a></li>
-  
-  </ul>
-</details>
-
           </div>
-        
-      
+        </div>
+        <div class="form-row field-loading_point">
+          <div>
+            <div class="flex-container">
+              <label for="id_loading_point">Loading Point:</label>
+              <select name="loading_point" id="id_loading_point" data-ux-yard-point="load"><option value="" selected>---------</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="form-row field-queue_at_point">
+          <div>
+            <div class="flex-container">
+              <label>Queue at this point:</label>
+              <div class="readonly">
+                <div id="ld-queue-at-point">
+                  <p class="help" data-ux-empty-text="Select a loading or unloading point to see the vehicle queue." data-ux-none-text="No vehicles assigned at this point.">Select a loading or unloading point to see the vehicle queue.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="module aligned">
+        <h2 class="fieldset-heading">Start</h2>
+        <div class="form-row field-start_datetime">
+          <div>
+            <div class="flex-container">
+              <label class="required" for="id_start_datetime">Start datetime <span class="required-asterisk" style="color: #dc2626;" aria-label="required field" title="required field">*</span>:</label>
+              <input type="datetime-local" name="start_datetime" value="" class="vTextField vRequiredField" required aria-required="true" id="id_start_datetime" data-ux-default-now="1">
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="module aligned">
+        <h2 class="fieldset-heading">Transport Order</h2>
+        <div class="form-row field-to_details">
+          <div>
+            <div class="flex-container">
+              <label>Transport Order Details:</label>
+              <div class="readonly">
+                <div class="ld-to-details-panel" id="ld-to-details-panel">
+                  <p class="help">Select a vehicle from the queue to see transport order and product details.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <div class="submit-row">
+        <a href="loading.html" class="ux-btn-secondary ux-btn-cancel">Cancel</a>
+        <input type="submit" value="Save" class="default ux-btn-save" name="_save">
+      </div>
     </div>
-  </div>
-
-          
+</form>
+</div>
           <br class="clear">
         </div>
         

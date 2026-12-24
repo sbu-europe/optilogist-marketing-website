@@ -1,7 +1,3 @@
-// Tenant login domain. Each organization signs in at <workspace>.<domain>.
-// TODO: replace with the real production domain before going live.
-var WORKSPACE_DOMAIN = "optilogist.example";
-
 (function () {
   // ---------- Language toggle ----------
   var EN = {};
@@ -95,21 +91,44 @@ var WORKSPACE_DOMAIN = "optilogist.example";
   }
   document.querySelectorAll('[role="tablist"]').forEach(initTabs);
 
-  // ---------- Workspace login ----------
-  var dialog = document.getElementById("login-dialog");
-  var form = document.getElementById("login-form");
-  var input = document.getElementById("workspace");
-  document.querySelector(".js-domain").textContent = "." + WORKSPACE_DOMAIN;
+  // ---------- Login (invite-only: buttons are disabled and show a notice) ----------
+  var SUPPORT_EMAIL = "support@optilogist.com";
+  var LOGIN_MSG = {
+    en: "Login is by invitation only. For access, contact ",
+    bn: "লগইন শুধুমাত্র আমন্ত্রণের মাধ্যমে। অ্যাক্সেসের জন্য যোগাযোগ করুন: "
+  };
+  var toastEl = document.createElement("div");
+  toastEl.className = "toast";
+  toastEl.setAttribute("role", "status");
+  toastEl.setAttribute("aria-live", "polite");
+  document.body.appendChild(toastEl);
+  var toastTimer = null;
+  function hideToastLater() {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 6000);
+  }
+  function showLoginToast() {
+    var lang = document.documentElement.lang === "bn" ? "bn" : "en";
+    var link = document.createElement("a");
+    link.href = "mailto:" + SUPPORT_EMAIL;
+    link.textContent = SUPPORT_EMAIL;
+    toastEl.textContent = LOGIN_MSG[lang];
+    toastEl.appendChild(link);
+    if (lang === "en") toastEl.appendChild(document.createTextNode("."));
+    toastEl.classList.add("is-on");
+    hideToastLater();
+  }
+  // Keep the toast open while the pointer or keyboard focus is on it
+  toastEl.addEventListener("mouseenter", function () { clearTimeout(toastTimer); });
+  toastEl.addEventListener("mouseleave", hideToastLater);
+  toastEl.addEventListener("focusin", function () { clearTimeout(toastTimer); });
+  toastEl.addEventListener("focusout", hideToastLater);
   document.querySelectorAll(".js-login").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (typeof dialog.showModal === "function") { dialog.showModal(); input.focus(); }
+    b.setAttribute("aria-disabled", "true");
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      showLoginToast();
     });
-  });
-  form.addEventListener("submit", function (e) {
-    if (e.submitter && e.submitter.value === "cancel") return;
-    e.preventDefault();
-    if (!input.checkValidity()) { input.reportValidity(); return; }
-    window.location.href = "https://" + input.value.trim().toLowerCase() + "." + WORKSPACE_DOMAIN + "/";
   });
 
   // ---------- Footer year ----------

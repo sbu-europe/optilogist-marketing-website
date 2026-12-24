@@ -9,7 +9,8 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
-<title>Select Vehicle Entry (Gate-In) to view | Demo Agro Ltd Admin</title>
+<script src="static/demo/col-filter.js?v=mock3" defer></script>
+<title>Select Vehicle Entry (Gate-In) to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
@@ -631,10 +632,10 @@
           </button>
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
-              <li class="ux-nav-item" data-label="finished goods">
+              <li class="ux-nav-item" data-label="product requisition">
                 <a href="requisitions.html" class="ux-nav-link" data-nav-id="n2">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
-                  <span class="ux-nav-item-label">Finished Goods</span>
+                  <span class="ux-nav-item-label">Product Requisition</span>
                 </a>
               </li>
             
@@ -756,6 +757,13 @@
                 <a href="transport-requests.html" class="ux-nav-link" data-nav-id="n9">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Transport requests</span>
+                </a>
+              </li>
+            
+              <li class="ux-nav-item" data-label="to proposals">
+                <a href="to-proposals.html" class="ux-nav-link" data-nav-id="n9p">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">TO Proposals</span>
                 </a>
               </li>
             
@@ -887,14 +895,14 @@
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
               <li class="ux-nav-item" data-label="vehicle entry (gate-in)">
-                <a href="gate-entry-new.html" class="ux-nav-link" data-nav-id="n23">
+                <a href="gate-entry-add.html" class="ux-nav-link" data-nav-id="n23">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Entry (Gate-In)</span>
                 </a>
               </li>
             
               <li class="ux-nav-item" data-label="vehicle exit (gate-out)">
-                <a href="gate-exit-new.html" class="ux-nav-link" data-nav-id="n24">
+                <a href="gate-exit-add.html" class="ux-nav-link" data-nav-id="n24">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Exit (Gate-Out)</span>
                 </a>
@@ -1092,6 +1100,31 @@
                 <a href="scale-out.html" class="ux-nav-link" data-nav-id="n39">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Gate Passes</span>
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      
+        <div class="ux-nav-group" data-app="portal-accounts">
+          <button
+            class="ux-nav-group-header"
+            aria-expanded="false"
+            data-group="portal-accounts"
+            type="button"
+          >
+            <span class="ux-nav-group-icon">
+              <i class="bi bi-calculator"></i>
+            </span>
+            <span class="ux-nav-group-label">Accounts</span>
+            <i class="bi bi-chevron-down ux-nav-group-chevron"></i>
+          </button>
+          <ul class="ux-nav-items ux-nav-items--hidden" role="list">
+            
+              <li class="ux-nav-item" data-label="vendor contracts">
+                <a href="vendor-contracts.html" class="ux-nav-link" data-nav-id="n39a">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">Vendor Contracts</span>
                 </a>
               </li>
             
@@ -1316,10 +1349,10 @@
     <h1>Vehicle Entry (Gate-In)</h1>
   </div>
   <div class="ux-page-header__actions">
-    
-      
-      
-    
+      <a href="gate-entry-add.html" class="ux-btn-add">
+        <span class="ux-btn-add__icon" aria-hidden="true">+</span>
+        Add Vehicle Entry (Gate-In)
+      </a>
   </div>
 </div>
 
@@ -1330,9 +1363,11 @@
         
 
 <div id="toolbar">
-  <form id="listing-search" method="get">
+  <form id="listing-search" method="get" class="ux-has-poi">
 
-    <div class="ux-search-wrap">
+    <div class="ux-toolbar-field ux-toolbar-field--search">
+      <label for="searchbar" class="ux-toolbar-label">Search</label>
+      <div class="ux-search-wrap">
       
       <i class="bi bi-search ux-search-icon"></i>
 
@@ -1354,6 +1389,8 @@
       
       <input type="submit" value="Search" class="ux-search-submit">
     </div>
+    </div>
+    <div class="ux-toolbar-field ux-toolbar-poi" data-ux-poi-toolbar="POI"></div>
 
     
     
@@ -1404,13 +1441,64 @@
         
 
         
+<div class="results">
+<table id="result_list">
+<thead>
+<tr>
+<th scope="col" class="sortable column-document_number">
+   <div class="text"><a href="#" data-demo-missing="1">Document number</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-to_number">
+   <div class="text"><span>TO number</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-vehicle">
+   <div class="text"><a href="#" data-demo-missing="1">Vehicle</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-document_category">
+   <div class="text"><a href="#" data-demo-missing="1">Document category</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-gate_in_at sorted descending">
+       <div class="sortoptions">
+         <a class="sortremove" href="#" data-demo-missing="1" title="Remove from sorting"></a>
+         <a href="#" data-demo-missing="1" class="toggle descending" title="Toggle sorting"></a>
+       </div>
+   <div class="text"><a href="#" data-demo-missing="1">Gate in at</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-driver_name">
+   <div class="text"><a href="#" data-demo-missing="1">Driver name</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-party_name">
+   <div class="text"><a href="#" data-demo-missing="1">Party name</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-remarks">
+   <div class="text"><span>Remarks</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-created_by">
+   <div class="text"><a href="#" data-demo-missing="1">Created by</a></div>
+   <div class="clear"></div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-poi="POI-0001"><th class="field-document_number"><a href="gate-entry-1.html">TO-20260819-0002</a></th><td class="field-to_number">TO-20260819-0002</td><td class="field-vehicle nowrap">Bhola-Kha-22-7789</td><td class="field-document_category">Internal Transfer (TO/Challan)</td><td class="field-gate_in_at nowrap">Aug. 20, 2026, 9:05 a.m.</td><td class="field-driver_name">Omar Begum</td><td class="field-party_name">-</td><td class="field-remarks">—</td><td class="field-created_by nowrap">Demo Admin &lt;admin@example.com&gt;</td></tr>
+</tbody>
+</table>
+</div>
   <div class="ux-pagination-parent">
     <div class="ux-pagination-numbers">
       
 
 <p class="paginator">
 
-0 Vehicle Entry (Gate-In)
+1 Vehicle Entry (Gate-In)
 
 
 </p>
@@ -1490,48 +1578,6 @@
   
     <li>
     <a href="#" data-demo-missing="1">Internal Transfer (TO/Challan)</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="POI" open>
-  <summary>
-     By POI 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="#" data-demo-missing="1">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Aquaculture Site (POI-0018)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Green Field Farm (POI-0014)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Production Unit (POI-0016)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Vendor Office (POI-0017)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Waste Management Unit (POI-0015)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhaluka Hub (POI-0003)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Hub (POI-0001)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0002)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0004)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chottogram Hub (POI-0005)</a></li>
   
   </ul>
 </details>

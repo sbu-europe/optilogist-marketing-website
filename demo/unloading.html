@@ -9,12 +9,14 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
-<title>Select Unload Event to view | Demo Agro Ltd Admin</title>
+<script src="static/demo/col-filter.js?v=mock3" defer></script>
+<title>Select Unload Event to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
   <link rel="stylesheet" href="static/app/css/side-nav.css">
   <script src="static/app/js/side-nav.js" defer></script>
+  <script src="static/app/i18n.js"></script>
 
 
   
@@ -631,10 +633,10 @@
           </button>
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
-              <li class="ux-nav-item" data-label="finished goods">
+              <li class="ux-nav-item" data-label="product requisition">
                 <a href="requisitions.html" class="ux-nav-link" data-nav-id="n2">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
-                  <span class="ux-nav-item-label">Finished Goods</span>
+                  <span class="ux-nav-item-label">Product Requisition</span>
                 </a>
               </li>
             
@@ -756,6 +758,13 @@
                 <a href="transport-requests.html" class="ux-nav-link" data-nav-id="n9">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Transport requests</span>
+                </a>
+              </li>
+            
+              <li class="ux-nav-item" data-label="to proposals">
+                <a href="to-proposals.html" class="ux-nav-link" data-nav-id="n9p">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">TO Proposals</span>
                 </a>
               </li>
             
@@ -887,14 +896,14 @@
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
               <li class="ux-nav-item" data-label="vehicle entry (gate-in)">
-                <a href="gate-entry-new.html" class="ux-nav-link" data-nav-id="n23">
+                <a href="gate-entry-add.html" class="ux-nav-link" data-nav-id="n23">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Entry (Gate-In)</span>
                 </a>
               </li>
             
               <li class="ux-nav-item" data-label="vehicle exit (gate-out)">
-                <a href="gate-exit-new.html" class="ux-nav-link" data-nav-id="n24">
+                <a href="gate-exit-add.html" class="ux-nav-link" data-nav-id="n24">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Exit (Gate-Out)</span>
                 </a>
@@ -1092,6 +1101,31 @@
                 <a href="scale-out.html" class="ux-nav-link" data-nav-id="n39">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Gate Passes</span>
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      
+        <div class="ux-nav-group" data-app="portal-accounts">
+          <button
+            class="ux-nav-group-header"
+            aria-expanded="false"
+            data-group="portal-accounts"
+            type="button"
+          >
+            <span class="ux-nav-group-icon">
+              <i class="bi bi-calculator"></i>
+            </span>
+            <span class="ux-nav-group-label">Accounts</span>
+            <i class="bi bi-chevron-down ux-nav-group-chevron"></i>
+          </button>
+          <ul class="ux-nav-items ux-nav-items--hidden" role="list">
+            
+              <li class="ux-nav-item" data-label="vendor contracts">
+                <a href="vendor-contracts.html" class="ux-nav-link" data-nav-id="n39a">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">Vendor Contracts</span>
                 </a>
               </li>
             
@@ -1316,10 +1350,10 @@
     <h1>Unload Events</h1>
   </div>
   <div class="ux-page-header__actions">
-    
-      
-      
-    
+      <a href="unloading-new.html" class="ux-btn-add">
+        <span class="ux-btn-add__icon" aria-hidden="true">+</span>
+        Add Unload Event
+      </a>
   </div>
 </div>
 
@@ -1330,9 +1364,11 @@
         
 
 <div id="toolbar">
-  <form id="listing-search" method="get">
+  <form id="listing-search" method="get" class="ux-has-poi">
 
-    <div class="ux-search-wrap">
+    <div class="ux-toolbar-field ux-toolbar-field--search">
+      <label for="searchbar" class="ux-toolbar-label">Search</label>
+      <div class="ux-search-wrap">
       
       <i class="bi bi-search ux-search-icon"></i>
 
@@ -1354,6 +1390,8 @@
       
       <input type="submit" value="Search" class="ux-search-submit">
     </div>
+    </div>
+    <div class="ux-toolbar-field ux-toolbar-poi" data-ux-poi-toolbar="POI"></div>
 
     
     
@@ -1458,130 +1496,6 @@
       </div>
       
         
-          <div id="listing-filter">
-            <h2>Filter</h2>
-            <div id="listing-filter-extra-actions">
-              <h3>
-                <a href="#" data-demo-missing="1" class="viewlink">Show counts</a>
-              </h3>
-              
-            </div>
-            
-<details data-filter-title="POI" open>
-  <summary>
-     By POI 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="unloading.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Aquaculture Site (POI-0018)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Green Field Farm (POI-0014)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Production Unit (POI-0016)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Vendor Office (POI-0017)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Waste Management Unit (POI-0015)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhaluka Hub (POI-0003)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Hub (POI-0001)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0002)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0004)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chottogram Hub (POI-0005)</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="start datetime" open>
-  <summary>
-     By start datetime 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="unloading.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="end datetime" open>
-  <summary>
-     By end datetime 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="unloading.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Has date</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="cancelled by resample" open>
-  <summary>
-     By cancelled by resample 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="unloading.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Yes</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No</a></li>
-  
-  </ul>
-</details>
-
-          </div>
         
       
     </div>

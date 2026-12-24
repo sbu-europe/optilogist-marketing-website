@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-title-bn="লাইভ GPS ও জিওফেন্সিং | Optilogist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live GPS &amp; Geofencing | Optilogist</title>
+  <meta name="description" content="Track your fleet with Optilogist: see every vehicle on one live map from your existing GPS provider, log site arrivals and departures with geofences, compare dwell time and replay any trip.">
+  <link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="../static/img/brand/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../static/img/brand/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../static/js/theme.js"></script>
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/landing.css">
+  <link rel="stylesheet" href="../static/css/feature.css">
+  <link rel="stylesheet" href="../static/css/feature-live-gps-map.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <a href="../index.html#faq" data-i18n="top.help">Help Center</a>
+      <a href="../index.html#contact" data-i18n="top.contact">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="../index.html">
+        <img class="brand__mark brand__mark--light" src="../static/img/brand/mark-light.svg" alt="" width="32" height="32">
+        <img class="brand__mark brand__mark--dark" src="../static/img/brand/mark-dark.svg" alt="" width="32" height="32">
+        Optilogist
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" data-i18n="nav.menu">Menu</button>
+      <nav id="nav-menu" class="nav__menu" aria-label="Main">
+        <div class="nav__links">
+          <a href="../index.html#platform" data-i18n="nav.platform">Platform</a>
+          <div class="nav__dd">
+            <button type="button" class="link nav__ddbtn is-current" aria-expanded="false" aria-controls="mega-features"><span data-i18n="nav.features">Features</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="mega" id="mega-features" hidden>
+              <div class="mega__card">
+                <div class="mega__body">
+                  <div>
+                    <div class="mega__head"><span class="mega__label" data-i18n="mega.features">Features</span><a class="mega__all" href="../index.html#platform"><span data-i18n="mega.all">View all</span> <span class="arrow">&rarr;</span></a></div>
+                    <ul class="mega__grid">
+                <li><a href="../features/requisitions.html"><b data-i18n="ft.req">Requisitions</b><span data-i18n="ft.req.d">Raise finished-goods and port shipment requests</span></a></li>
+                <li><a href="../features/transport-requests.html"><b data-i18n="ft.tr">Transport Requests</b><span data-i18n="ft.tr.d">Split demand by source and get it approved</span></a></li>
+                <li><a href="../features/transport-orders.html"><b data-i18n="ft.to">Transport Orders</b><span data-i18n="ft.to.d">Plan each load on your own fleet or a vendor's</span></a></li>
+                <li><a href="../features/fleet-drivers.html"><b data-i18n="ft.fleet">Fleet &amp; Drivers</b><span data-i18n="ft.fleet.d">Vehicle status, checklists, attendance and leave</span></a></li>
+                <li><a href="../features/vendor-bidding.html"><b data-i18n="ft.vendor">Vendor Bidding</b><span data-i18n="ft.vendor.d">Assign contract vendors or run timed bids</span></a></li>
+                <li><a href="../features/gate-weighbridge.html"><b data-i18n="ft.gate">Gate &amp; Weighbridge</b><span data-i18n="ft.gate.d">Gate-in, scale-in, queue tokens and gate-out</span></a></li>
+                <li><a href="../features/command-center-loading.html"><b data-i18n="ft.cc">Command Center &amp; Loading</b><span data-i18n="ft.cc.d">Assign bays and record load and unload times</span></a></li>
+                <li><a href="../features/quality-control.html"><b data-i18n="ft.qc">Quality Control</b><span data-i18n="ft.qc.d">Sample, decide and resample before unloading</span></a></li>
+                <li><a href="../features/live-gps-geofencing.html" aria-current="page"><b data-i18n="ft.gps">Live GPS &amp; Geofencing</b><span data-i18n="ft.gps.d">Live map, site arrivals and dwell time</span></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="mega__head"><span class="mega__label" data-i18n="mega.explore">Explore</span></div>
+                    <ul class="mega__links">
+                <li><a href="../index.html#platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/></svg><span data-i18n="foot.l1">How it works</span></a></li>
+                <li><a href="../index.html#roles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span data-i18n="roles.eyebrow">Built for every team</span></a></li>
+                <li><a href="../index.html#vendors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span data-i18n="apps.2t">Vendor app</span></a></li>
+                <li><a href="../demo/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><span data-i18n="cta.demo">Live Demo</span></a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="mega__foot"><a href="../index.html#faq" data-i18n="top.help">Help Center</a><span>|</span><a href="../index.html#contact" data-i18n="top.contact">Contact Us</a><span>|</span><a href="../index.html#plans" data-i18n="nav.plans">Plans</a></div>
+              </div>
+            </div>
+          </div>
+          <a href="../index.html#roles" data-i18n="nav.solutions">Solutions</a>
+          <a href="../index.html#vendors" data-i18n="nav.vendors">For Vendors</a>
+          <a href="../index.html#plans" data-i18n="nav.plans">Plans</a>
+        </div>
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch theme">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/></svg>
+            <svg class="icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>
+          </button>
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+          </div>
+          <button type="button" class="link js-login" data-i18n="nav.login">Log in</button>
+          <a class="btn btn--primary btn--sm" href="../demo/index.html" data-i18n="cta.demo">Live Demo</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. HERO -->
+    <section class="fhero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html" data-i18n="tq.home">Home</a></li>
+            <li><a href="../index.html#platform" data-i18n="nav.features">Features</a></li>
+            <li><span aria-current="page" data-i18n="ft.gps">Live GPS &amp; Geofencing</span></li>
+          </ol>
+        </nav>
+        <div class="fhero__grid">
+          <div>
+            <p class="eyebrow" data-i18n="gp.eyebrow">Live GPS &amp; Geofencing</p>
+            <h1 data-i18n="gp.title">Know where every truck is, and how long it stayed</h1>
+            <p class="fhero__lead" data-i18n="gp.lead">Connect your existing GPS provider and see your fleet on one live map. Every site has its own geofence, so arrivals and departures are logged automatically and you can see how long each visit really took.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="../demo/index.html"><span data-i18n="cta.demo">Live Demo</span> <span class="arrow">&rarr;</span></a>
+              <button type="button" class="btn btn--ghost js-login" data-i18n="cta.login">Log in to your workspace</button>
+            </div>
+            <div class="fhero__roles" aria-label="Used by">
+              <span data-i18n="r.tp">Transport Planner</span><span data-i18n="r.tdo">Transport Distribution Officer</span><span data-i18n="r.poi">Site Admin</span>
+            </div>
+          </div>
+
+          <div class="window" aria-label="Example live view of a truck on its transport order">
+            <div class="window__bar"><i></i><i></i><i></i><span data-i18n="m.livemap">Live map</span></div>
+            <div class="window__body">
+              <div class="window__head"><b class="mono">TO-20261014-0032</b><span class="tag tag--info" data-i18n="m.intransit">In transit</span></div>
+              <div class="kv">
+                <div><small data-i18n="f.vehicle">Vehicle</small><b class="mono">DM-TA 14-8821</b></div>
+                <div><small data-i18n="gp.k.speed">Speed</small><b>54 km/h</b></div>
+                <div><small data-i18n="gp.k.update">Last update</small><b data-i18n="gp.k.ago">30s ago</b></div>
+              </div>
+              <table class="lines">
+                <thead><tr><th data-i18n="gp.t.event">Geofence event</th><th data-i18n="gp.t.site">Site</th><th class="num" data-i18n="gp.t.time">Time</th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="gp.e.in">Entered</td><td data-i18n="gw.src">Mymensingh Feed Mill</td><td class="num">09:56</td></tr>
+                  <tr><td data-i18n="gp.e.out">Left</td><td data-i18n="gw.src">Mymensingh Feed Mill</td><td class="num">10:58</td></tr>
+                </tbody>
+              </table>
+              <div class="note">
+                <small data-i18n="gp.note.who">Follow vehicle</small>
+                <span data-i18n="gp.note.text">Map follows DM-TA 14-8821 with its trail</span>
+              </div>
+              <div class="window__actions"><span data-i18n="gp.a.history">Show history</span><span class="is-ok" data-i18n="gp.a.open">Open TO</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1b. SAMPLE FLEET MAP -->
+    <section class="section fleetmap-sec">
+      <div class="container">
+        <div class="intro">
+          <p class="eyebrow" data-i18n="gp.fm.eyebrow">See it move</p>
+          <h2 data-i18n="gp.fm.title">A live map your planners can read at a glance</h2>
+          <p data-i18n="gp.fm.lead">A sample fleet on sample roads. Pick a vehicle to follow it, and watch geofence events appear as trucks reach each site.</p>
+        </div>
+
+        <div class="fleetmap" id="fleetmap">
+          <div class="fleetmap__main">
+          <div class="fleetmap__map">
+            <svg class="fleetmap__svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fleetmap-desc">
+              <desc id="fleetmap-desc">Sample map with five sites and eight vehicles. The vehicle list next to the map describes each one.</desc>
+              <g class="fm-roads" aria-hidden="true">
+                <path class="map-road map-road--minor" d="M0 150 C140 170 300 120 420 150 S650 210 800 180" stroke-width="7" fill="none"/>
+                <path class="map-road map-road--minor" d="M330 0 C340 120 300 260 360 450" stroke-width="7" fill="none"/>
+                <path class="map-road map-road--minor" d="M700 0 C690 140 740 300 690 450" stroke-width="6" fill="none"/>
+                <path class="map-road" id="fm-r1" d="M120 80 C160 140 200 170 230 220 S380 260 480 260" stroke-width="12" fill="none"/>
+                <path class="map-road" id="fm-r2" d="M600 70 C590 150 520 200 480 260" stroke-width="12" fill="none"/>
+                <path class="map-road" id="fm-r3" d="M480 260 C500 320 540 350 560 400" stroke-width="12" fill="none"/>
+                <path class="map-road" id="fm-r4" d="M230 220 C280 320 420 390 560 400" stroke-width="12" fill="none"/>
+                <path class="map-road" id="fm-r5" d="M600 70 C450 40 260 30 120 80" stroke-width="12" fill="none"/>
+              </g>
+              <g class="fm-sites" aria-hidden="true">
+                <g class="fm-site" data-site="bogura"><circle class="fm-fence" cx="120" cy="80" r="28"/><circle class="fm-dot" cx="120" cy="80" r="5"/></g>
+                <g class="fm-site" data-site="mymensingh"><circle class="fm-fence" cx="600" cy="70" r="28"/><circle class="fm-dot" cx="600" cy="70" r="5"/></g>
+                <g class="fm-site" data-site="tangail"><circle class="fm-fence" cx="230" cy="220" r="28"/><circle class="fm-dot" cx="230" cy="220" r="5"/></g>
+                <g class="fm-site" data-site="gazipur"><circle class="fm-fence" cx="480" cy="260" r="28"/><circle class="fm-dot" cx="480" cy="260" r="5"/></g>
+                <g class="fm-site" data-site="dhaka"><circle class="fm-fence" cx="560" cy="400" r="28"/><circle class="fm-dot" cx="560" cy="400" r="5"/></g>
+              </g>
+              <polyline class="fm-trail" id="fm-trail" points="" fill="none" aria-hidden="true"/>
+              <g class="fm-vehicles" id="fm-vehicles" aria-hidden="true"></g>
+            </svg>
+            <span class="fleetmap__label fm-l-bogura" data-i18n="gp.s.bogura">Bogura Depot</span>
+            <span class="fleetmap__label fm-l-mymensingh" data-i18n="gw.src">Mymensingh Feed Mill</span>
+            <span class="fleetmap__label fm-l-tangail" data-i18n="gp.s.tangail">Tangail Depot</span>
+            <span class="fleetmap__label fm-l-gazipur" data-i18n="demo.src">Gazipur Feed Mill</span>
+            <span class="fleetmap__label fm-l-dhaka" data-i18n="gp.s.dhaka">Dhaka Depot</span>
+            <div class="fleetmap__live"><span class="fleetmap__pulse" aria-hidden="true"></span><span data-i18n="gp.fm.live">Live</span> <span class="muted" data-i18n="gp.fm.sample">· sample data</span></div>
+          </div>
+            <div class="fleetmap__card" aria-live="polite">
+              <div class="fleetmap__cardhead"><b class="mono" id="fm-c-plate">DM-TA 14-8821</b><span class="tag tag--ok" id="fm-c-status">Moving</span></div>
+              <div class="fleetmap__cardrow"><span data-i18n="gp.k.speed">Speed</span><b id="fm-c-speed">54 km/h</b></div>
+              <div class="fleetmap__cardrow"><span data-i18n="gp.fm.order">Transport order</span><b class="mono" id="fm-c-to">TO-20261014-0032</b></div>
+              <div class="fleetmap__cardrow"><span data-i18n="gp.fm.route">Route</span><b id="fm-c-route">Bogura Depot → Gazipur Feed Mill</b></div>
+            </div>
+          </div>
+
+          <div class="fleetmap__side">
+            <div class="fleetmap__sidehead"><b data-i18n="gp.fm.fleet">Fleet</b><span class="muted" data-i18n="gp.fm.count">8 vehicles</span></div>
+            <ul class="fleetmap__list" id="fm-list">
+              <li><button type="button" data-v="0" aria-pressed="true"><span class="fm-swatch fm-moving" aria-hidden="true"></span><span class="fleetmap__plate"><b class="mono">DM-TA 14-8821</b><small class="mono">TO-20261014-0032</small></span><span class="fleetmap__state"><span data-i18n="gp.v.moving">Moving</span><b class="fm-speed">54 km/h</b></span></button></li>
+              <li><button type="button" data-v="1" aria-pressed="false"><span class="fm-swatch fm-moving" aria-hidden="true"></span><span class="fleetmap__plate"><b class="mono">DM-TA 11-2201</b><small class="mono">TO-20261014-0035</small></span><span class="fleetmap__state"><span data-i18n="gp.v.moving">Moving</span><b class="fm-speed">48 km/h</b></span></button></li>
+              <li><button type="button" data-v="2" aria-pressed="false"><span class="fm-swatch fm-moving" aria-hidden="true"></span><span class="fleetmap__plate"><b class="mono">DM-THA 13-6604</b><small class="mono">TO-20261014-0029</small></span><span class="fleetmap__state"><span data-i18n="gp.v.moving">Moving</span><b class="fm-speed">41 km/h</b></span></button></li>
+              <li><button type="button" data-v="3" aria-pressed="false"><span class="fm-swatch fm-moving" aria-hidden="true"></span><span class="fleetmap__plate"><b class="mono">CTG-DA 11-2093</b><small class="mono">TO-RM-20261014-0088</small></span><span class="fleetmap__state"><span data-i18n="gp.v.moving">Moving</span><b class="fm-speed">57 km/h</b></span></button></li>
+              <li><button type="button" data-v="4" aria-pressed="false"><span class="fm-swatch fm-moving" aria-hidden="true"></span><span class="fleetmap__plate"><b class="mono">DM-SHA 07-5510</b><small class="mono">TO-20261014-0041</small></span><span class="fleetmap__state"><span data-i18n="gp.v.moving">Moving</span><b class="fm-speed">62 km/h</b></span></button></li>
+              <li><button type="button" data-v="5" aria-pressed="false"><span class="fm-swatch fm-idle" aria-hidden="true"></span><span class="fleetmap__plate"><b class="mono">DM-NA 19-4021</b><small class="mono">TO-20261014-0038</small></span><span class="fleetmap__state"><span data-i18n="gp.v.idle">Idle</span><b class="fm-speed">0 km/h</b></span></button></li>
+              <li><button type="button" data-v="6" aria-pressed="false"><span class="fm-swatch fm-stopped" aria-hidden="true"></span><span class="fleetmap__plate"><b class="mono">DM-HA 03-4470</b><small class="mono">TO-20261014-0027</small></span><span class="fleetmap__state"><span data-i18n="m.stopped">Stopped</span><b class="fm-speed">0 km/h</b></span></button></li>
+              <li><button type="button" data-v="7" aria-pressed="false"><span class="fm-swatch fm-lost" aria-hidden="true"></span><span class="fleetmap__plate"><b class="mono">DM-GA 11-2345</b><small class="mono">TO-20261014-0031</small></span><span class="fleetmap__state"><span data-i18n="gp.v.lost">Last known</span><b class="fm-speed">–</b></span></button></li>
+            </ul>
+            <div class="fleetmap__events">
+              <b data-i18n="gp.fm.events">Geofence events</b>
+              <ol id="fm-events" aria-live="polite"></ol>
+            </div>
+          </div>
+        </div>
+
+        <ul class="fleetmap__legend" aria-label="Legend">
+          <li><span class="fm-swatch fm-moving" aria-hidden="true"></span><span data-i18n="gp.v.moving">Moving</span></li>
+          <li><span class="fm-swatch fm-idle" aria-hidden="true"></span><span data-i18n="gp.v.idle">Idle</span></li>
+          <li><span class="fm-swatch fm-stopped" aria-hidden="true"></span><span data-i18n="m.stopped">Stopped</span></li>
+          <li><span class="fm-swatch fm-lost" aria-hidden="true"></span><span data-i18n="m.lost">Signal lost · last known</span></li>
+          <li><span class="fm-swatch fm-fence-key" aria-hidden="true"></span><span data-i18n="gp.fm.fence">Site geofence</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. HIGHLIGHTS -->
+    <section class="section section--gray fhl">
+      <div class="container">
+        <div class="intro">
+          <p class="eyebrow" data-i18n="tq.hl.eyebrow">What you get</p>
+          <h2 data-i18n="gp.hl.title">Answers without picking up the phone</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="tile">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+            <h3 data-i18n="gp.hl.1t">No new hardware</h3>
+            <p data-i18n="gp.hl.1d">Optilogist connects to the GPS or vehicle tracking provider you already use and matches each vehicle by its device ID.</p>
+          </article>
+          <article class="tile">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg></div>
+            <h3 data-i18n="gp.hl.2t">Arrivals logged for you</h3>
+            <p data-i18n="gp.hl.2d">When a truck enters or leaves a site's geofence, the time is recorded automatically. Nobody has to call it in.</p>
+          </article>
+          <article class="tile">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg></div>
+            <h3 data-i18n="gp.hl.3t">Honest when the signal drops</h3>
+            <p data-i18n="gp.hl.3d">If a tracker goes quiet, the map shows the last known position and says so, rather than guessing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DETAIL ROWS -->
+    <section class="section">
+      <div class="container frows">
+
+        <div class="frow">
+          <div>
+            <p class="eyebrow" data-i18n="gp.d1.eyebrow">Live map</p>
+            <h2 data-i18n="gp.d1.title">Your whole fleet on one map</h2>
+            <p data-i18n="gp.d1.lead">Planners see every tracked vehicle in one place, with the transport order it's running.</p>
+            <ul class="checks">
+              <li data-i18n="gp.d1.1">See each vehicle's position, speed and trail as it moves</li>
+              <li data-i18n="gp.d1.2">Filter the fleet by transport order status and by vehicle status</li>
+              <li data-i18n="gp.d1.3">Follow a single vehicle and keep the map centred on it</li>
+              <li data-i18n="gp.d1.4">Moving, idle and stopped vehicles are easy to tell apart, and lost signals show the last known position</li>
+            </ul>
+          </div>
+          <div class="media">
+            <div class="mini">
+              <div class="mini__title"><span data-i18n="m.livemap">Live map</span><span class="muted" data-i18n="m.refresh">Updated 30s ago</span></div>
+              <div class="mini__row"><span class="mono">DM-TA 14-8821</span><span class="tag tag--ok">54 km/h</span></div>
+              <div class="mini__row"><span class="mono">DM-HA 03-4470</span><span class="tag tag--info" data-i18n="m.stopped">Stopped</span></div>
+              <div class="mini__row"><span class="mono">DM-GA 11-2345</span><span class="tag tag--alert" data-i18n="m.lost">Signal lost · last known</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frow frow--flip">
+          <div>
+            <p class="eyebrow" data-i18n="gp.d2.eyebrow">Geofences</p>
+            <h2 data-i18n="gp.d2.title">A geofence around every site</h2>
+            <p data-i18n="gp.d2.lead">Each depot, feed mill, port or farm is set up once, and its geofence does the watching from then on.</p>
+            <ul class="checks">
+              <li data-i18n="gp.d2.1">Place each site on the map with a pin, and the address is looked up for you</li>
+              <li data-i18n="gp.d2.2">Set a geofence radius in metres for every site</li>
+              <li data-i18n="gp.d2.3">Arrivals and departures are logged when trucks enter and leave</li>
+              <li data-i18n="gp.d2.4">Geofence events are tied to the vehicle's transport order</li>
+            </ul>
+          </div>
+          <div class="media">
+            <div class="mini">
+              <div class="mini__title"><span data-i18n="gp.m2.title">Geofence · Gazipur Feed Mill</span><span class="muted">200 m</span></div>
+              <div class="mini__row"><span><span class="mono">DM-TA 14-8821</span> · <span data-i18n="gp.e.in">Entered</span></span><b>14:31</b></div>
+              <div class="mini__row"><span><span class="mono">DM-TA 11-2201</span> · <span data-i18n="gp.e.out">Left</span></span><b>14:12</b></div>
+              <div class="mini__row"><span><span class="mono">DM-THA 13-6604</span> · <span data-i18n="gp.e.in">Entered</span></span><b>13:47</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frow">
+          <div>
+            <p class="eyebrow" data-i18n="gp.d3.eyebrow">Dwell time</p>
+            <h2 data-i18n="gp.d3.title">See where the time goes at each site</h2>
+            <p data-i18n="gp.d3.lead">Put the plan, the gate record and the GPS record side by side for every visit.</p>
+            <ul class="checks">
+              <li data-i18n="gp.d3.1">Compare planned, gate and GPS time for each site on a trip</li>
+              <li data-i18n="gp.d3.2">Gate time runs from gate-in to gate-out</li>
+              <li data-i18n="gp.d3.3">GPS time runs from geofence entry to exit, so time spent outside the gate shows up too</li>
+              <li data-i18n="gp.d3.4">Visits that ran over plan stand out, so delays are easy to find</li>
+            </ul>
+          </div>
+          <div class="media">
+            <div class="mini">
+              <div class="mini__title"><span data-i18n="m.dwell">Dwell time · Source</span><span class="mono">TO-0142</span></div>
+              <div class="mini__row"><span data-i18n="m.planned">Planned</span><b>45 min</b></div>
+              <div class="mini__row"><span data-i18n="m.gatetime">Gate (gate-in to gate-out)</span><b>52 min</b></div>
+              <div class="mini__row"><span data-i18n="m.geo">Geofence (GPS)</span><b>58 min</b></div>
+              <div class="mini__row"><span data-i18n="m.over">Over plan</span><span class="tag tag--warn">+13 min</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frow frow--flip">
+          <div>
+            <p class="eyebrow" data-i18n="gp.d4.eyebrow">Trip history</p>
+            <h2 data-i18n="gp.d4.title">Replay any trip</h2>
+            <p data-i18n="gp.d4.lead">When a question comes up after the fact, the route and every stop are still there.</p>
+            <ul class="checks">
+              <li data-i18n="gp.d4.1">Pick a transport order and a period: the last hour, today, yesterday or your own dates</li>
+              <li data-i18n="gp.d4.2">See when the trip started, how long it took and the distance covered</li>
+              <li data-i18n="gp.d4.3">Every stop is listed with its address, geofence, time and how long it lasted</li>
+              <li data-i18n="gp.d4.4">Play the route back on the map</li>
+            </ul>
+          </div>
+          <div class="media">
+            <div class="mini">
+              <div class="mini__title"><span data-i18n="gp.m4.title">Trip history</span><span class="mono">TO-…-0032</span></div>
+              <div class="mini__row"><span data-i18n="gp.m4.dur">Duration</span><b data-i18n="gp.m4.durv">4 h 12 min</b></div>
+              <div class="mini__row"><span data-i18n="gp.m4.dist">Distance</span><b>168 km</b></div>
+              <div class="mini__row"><span data-i18n="gp.m4.stop">Stop · Bhaluka</span><b data-i18n="gp.m4.stopv">18 min</b></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. WHO USES IT -->
+    <section class="section section--gray">
+      <div class="container">
+        <div class="intro">
+          <p class="eyebrow" data-i18n="tq.who.eyebrow">Who uses it</p>
+          <h2 data-i18n="tq.who.title">Each team sees its own part</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="tile">
+            <h3 data-i18n="gp.who.1t">Transport Planners</h3>
+            <p data-i18n="gp.who.1d">Watch trucks on the live map and answer "where is it?" without a phone call.</p>
+          </article>
+          <article class="tile">
+            <h3 data-i18n="gp.who.2t">Distribution Officers</h3>
+            <p data-i18n="gp.who.2d">Check arrivals, dwell time and trip history when a delivery runs late.</p>
+          </article>
+          <article class="tile">
+            <h3 data-i18n="gp.who.3t">Admins</h3>
+            <p data-i18n="gp.who.3d">Place each site on the map and set the size of its geofence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RELATED FEATURES -->
+    <section class="section related">
+      <div class="container">
+        <div class="intro">
+          <p class="eyebrow" data-i18n="tq.rel.eyebrow">Keep exploring</p>
+          <h2 data-i18n="tq.rel.title">Before and after this step</h2>
+        </div>
+        <div class="grid grid--3">
+          <a class="tile" href="transport-orders.html">
+            <h3 data-i18n="ft.to">Transport Orders</h3>
+            <p data-i18n="ft.to.d">Plan each load on your own fleet or a vendor's</p>
+            <span class="btn-text"><span data-i18n="cta.explore">Explore</span> <span class="arrow">&rarr;</span></span>
+          </a>
+          <a class="tile" href="fleet-drivers.html">
+            <h3 data-i18n="ft.fleet">Fleet &amp; Drivers</h3>
+            <p data-i18n="ft.fleet.d">Vehicle status, checklists, attendance and leave</p>
+            <span class="btn-text"><span data-i18n="cta.explore">Explore</span> <span class="arrow">&rarr;</span></span>
+          </a>
+          <a class="tile" href="gate-weighbridge.html">
+            <h3 data-i18n="ft.gate">Gate &amp; Weighbridge</h3>
+            <p data-i18n="ft.gate.d">Gate-in, scale-in, queue tokens and gate-out</p>
+            <span class="btn-text"><span data-i18n="cta.explore">Explore</span> <span class="arrow">&rarr;</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL CTA -->
+    <section id="contact" class="cta">
+      <div class="container">
+        <p class="eyebrow" data-i18n="cta.eyebrow">Ready to get started?</p>
+        <h2 data-i18n="cta.title">Put every load on one record</h2>
+        <p class="muted" data-i18n="cta.lead">Open the live demo and follow a load from requisition to gate-out. No sign-up needed.</p>
+        <div class="actions" style="margin-top:2rem">
+          <a class="btn btn--primary" href="../demo/index.html"><span data-i18n="cta.demo">Live Demo</span> <span class="arrow">&rarr;</span></a>
+          <button type="button" class="btn btn--ghost js-login" data-i18n="nav.login">Log in</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a class="brand" href="../index.html">
+            <img class="brand__mark brand__mark--light" src="../static/img/brand/mark-light.svg" alt="" width="32" height="32">
+            <img class="brand__mark brand__mark--dark" src="../static/img/brand/mark-dark.svg" alt="" width="32" height="32">
+            Optilogist
+          </a>
+          <p data-i18n="foot.about">Distribution and fleet management for multi-site supply chains.</p>
+        </div>
+        <div>
+          <h3 data-i18n="nav.platform">Platform</h3>
+          <ul>
+            <li><a href="../index.html#platform" data-i18n="foot.l1">How it works</a></li>
+            <li><a href="../index.html#plan" data-i18n="foot.l2">Requisition &amp; planning</a></li>
+            <li><a href="../index.html#fleet" data-i18n="foot.l3">Own &amp; vendor fleet</a></li>
+            <li><a href="../index.html#yard" data-i18n="foot.l4">Yard &amp; QC</a></li>
+            <li><a href="../index.html#track" data-i18n="foot.l5">Live GPS</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="nav.solutions">Solutions</h3>
+          <ul>
+            <li><a href="../index.html#roles" data-i18n="roles.t2">Distribution &amp; Procurement</a></li>
+            <li><a href="../index.html#roles" data-i18n="roles.t3">Transport</a></li>
+            <li><a href="../index.html#roles" data-i18n="roles.t4">Yard &amp; QC</a></li>
+            <li><a href="../index.html#roles" data-i18n="roles.t5">Fleet &amp; Drivers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="nav.vendors">For Vendors</h3>
+          <ul>
+            <li><a href="../index.html#vendors" data-i18n="ven.cta">Join as a vendor</a></li>
+            <li><a href="../index.html#vendors" data-i18n="apps.2t">Vendor app</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="foot.company">Company</h3>
+          <ul>
+            <li><a href="../index.html#plans" data-i18n="nav.plans">Plans</a></li>
+            <li><a href="../index.html#faq" data-i18n="top.help">Help Center</a></li>
+            <li><a href="../index.html#contact" data-i18n="top.contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; <span id="year"></span> Optilogist</span>
+        <span><a href="../privacy.html" data-i18n="foot.privacy">Privacy</a><a href="../terms/vendor.html" data-i18n="foot.terms">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../static/js/landing-i18n-bn.js"></script>
+  <script src="../static/js/feature-live-gps-geofencing-bn.js"></script>
+  <script src="../static/js/landing.js"></script>
+  <script src="../static/js/feature-live-gps-map.js"></script>
+</body>
+</html>

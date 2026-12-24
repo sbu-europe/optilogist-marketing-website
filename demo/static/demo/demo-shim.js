@@ -68,6 +68,13 @@
     toast("This screen isn’t part of the live demo. Explore the other menus to see more.");
   }, true);
 
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.ux-row-dropdown-item");
+    if (!a || !document.querySelector("#result_list[data-demo-edit-missing]") || !/#$/.test(a.href)) return;
+    e.preventDefault(); e.stopPropagation();
+    toast("This screen isn’t part of the live demo. Explore the other menus to see more.");
+  }, true);
+
   var POI_KEY = "optilogist-demo-working-site";
 
   function readPoi() { try { return sessionStorage.getItem(POI_KEY) || ""; } catch (e) { return ""; } }

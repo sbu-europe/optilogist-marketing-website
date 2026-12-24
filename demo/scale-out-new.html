@@ -9,20 +9,22 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
-<title>Select Scale-Out to view | Demo Agro Ltd Admin</title>
+<script src="static/demo/scale-forms.js?v=mock3" defer></script>
+<title>Add Scale-Out | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
 
   <link rel="stylesheet" href="static/app/css/side-nav.css">
   <script src="static/app/js/side-nav.js" defer></script>
+  <script src="static/app/i18n.js"></script>
 
 
   
   
-  <link rel="stylesheet" href="static/app/css/listings.css">
+  <link rel="stylesheet" href="static/app/css/forms.css">
+<link href="static/app/css/vendor/select2/select2.min.css" media="screen" rel="stylesheet">
+<link href="static/app/css/autocomplete.css" media="screen" rel="stylesheet">
   
-  
-    <script src="static/app/i18n.js"></script>
   
   
   
@@ -137,6 +139,7 @@
 
 
 <script src="static/app/js/vendor/jquery/jquery.min.js"></script>
+<script src="static/app/js/vendor/select2/select2.full.min.js"></script>
 <script src="static/app/js/jquery.init.js"></script>
 <script src="static/app/js/core.js"></script>
 <script src="static/app/js/widgets/related-lookups.js"></script>
@@ -271,7 +274,7 @@
 <meta name="robots" content="NONE,NOARCHIVE">
 </head>
 
-<body class=" app-operations model-weighout change-list"
+<body class=" app-operations model-weighout change-form"
   data-admin-utc-offset="21600">
 <a href="#content-start" class="skip-to-content-link">Skip to main content</a>
 
@@ -633,10 +636,10 @@
           </button>
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
-              <li class="ux-nav-item" data-label="finished goods">
+              <li class="ux-nav-item" data-label="product requisition">
                 <a href="requisitions.html" class="ux-nav-link" data-nav-id="n2">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
-                  <span class="ux-nav-item-label">Finished Goods</span>
+                  <span class="ux-nav-item-label">Product Requisition</span>
                 </a>
               </li>
             
@@ -758,6 +761,13 @@
                 <a href="transport-requests.html" class="ux-nav-link" data-nav-id="n9">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Transport requests</span>
+                </a>
+              </li>
+            
+              <li class="ux-nav-item" data-label="to proposals">
+                <a href="to-proposals.html" class="ux-nav-link" data-nav-id="n9p">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">TO Proposals</span>
                 </a>
               </li>
             
@@ -889,14 +899,14 @@
           <ul class="ux-nav-items ux-nav-items--hidden" role="list">
             
               <li class="ux-nav-item" data-label="vehicle entry (gate-in)">
-                <a href="gate-entry-new.html" class="ux-nav-link" data-nav-id="n23">
+                <a href="gate-entry-add.html" class="ux-nav-link" data-nav-id="n23">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Entry (Gate-In)</span>
                 </a>
               </li>
             
               <li class="ux-nav-item" data-label="vehicle exit (gate-out)">
-                <a href="gate-exit-new.html" class="ux-nav-link" data-nav-id="n24">
+                <a href="gate-exit-add.html" class="ux-nav-link" data-nav-id="n24">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Vehicle Exit (Gate-Out)</span>
                 </a>
@@ -1076,8 +1086,8 @@
                 </a>
               </li>
             
-              <li class="ux-nav-item" data-label="scale-out">
-                <a href="scale-out-new.html" class="ux-nav-link" data-nav-id="n37">
+              <li class="ux-nav-item ux-nav-item--active" data-label="scale-out">
+                <a href="scale-out-new.html" class="ux-nav-link" data-nav-id="n37" aria-current="page">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Scale-Out</span>
                 </a>
@@ -1090,10 +1100,35 @@
                 </a>
               </li>
             
-              <li class="ux-nav-item ux-nav-item--active" data-label="gate passes">
-                <a href="scale-out.html" class="ux-nav-link" data-nav-id="n39" aria-current="page">
+              <li class="ux-nav-item" data-label="gate passes">
+                <a href="scale-out.html" class="ux-nav-link" data-nav-id="n39">
                   <i class="bi bi-dot ux-nav-item-dot"></i>
                   <span class="ux-nav-item-label">Gate Passes</span>
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      
+        <div class="ux-nav-group" data-app="portal-accounts">
+          <button
+            class="ux-nav-group-header"
+            aria-expanded="false"
+            data-group="portal-accounts"
+            type="button"
+          >
+            <span class="ux-nav-group-icon">
+              <i class="bi bi-calculator"></i>
+            </span>
+            <span class="ux-nav-group-label">Accounts</span>
+            <i class="bi bi-chevron-down ux-nav-group-chevron"></i>
+          </button>
+          <ul class="ux-nav-items ux-nav-items--hidden" role="list">
+            
+              <li class="ux-nav-item" data-label="vendor contracts">
+                <a href="vendor-contracts.html" class="ux-nav-link" data-nav-id="n39a">
+                  <i class="bi bi-dot ux-nav-item-dot"></i>
+                  <span class="ux-nav-item-label">Vendor Contracts</span>
                 </a>
               </li>
             
@@ -1293,291 +1328,88 @@
           
         
         
-        <div id="content" class="">
-          
-  
+        <div id="content" class="colM">
   <nav aria-label="Breadcrumbs" class="ux-breadcrumbs">
-    
 <div class="breadcrumbs">
   <a href="dashboard.html">Home</a>
-  
-    &rsaquo; Scale-Outs
-  
+  &rsaquo; <a href="scale-out.html">Scale-Outs</a>
+  &rsaquo; Add Scale-Out
 </div>
-
   </nav>
-  
-
-          
-          
-          
   <div id="content-main">
-    
 <div class="ux-page-header">
   <div class="ux-page-header__title">
-    <h1>Scale-Outs</h1>
-  </div>
-  <div class="ux-page-header__actions">
-    
-      
-      
-    
+    <a href="scale-out.html" class="ux-page-header__back" title="Back to list">
+      <i class="bi bi-arrow-left"></i>
+    </a>
+    <h1>Add Scale-Out</h1>
   </div>
 </div>
-
-
-    
-    <div class="module filtered" id="listing">
-      <div class="listing-form-container">
-        
-
-<div id="toolbar">
-  <form id="listing-search" method="get">
-
-    <div class="ux-search-wrap">
-      
-      <i class="bi bi-search ux-search-icon"></i>
-
-      <input
-        type="text"
-        name="q"
-        value=""
-        id="searchbar"
-        class="ux-search-input"
-        placeholder="Search…"
-        autocomplete="off"
-        spellcheck="false"
-        
-      >
-
-      
-      
-
-      
-      <input type="submit" value="Search" class="ux-search-submit">
-    </div>
-
-    
-    
-
-    
-    
-
-  </form>
-
-  
-</div>
-
-
-        
-
-        <form id="listing-form" method="post" novalidate>        
-
-        
-  
-  <div
-    class="ux-selection-toolbar"
-    id="ux-selection-toolbar"
-    hidden
-  >
-    <span class="ux-selection-count">
-      <span class="ux-selection-count-badge" id="ux-selected-badge">0</span>
-      <span id="ux-selected-count">0</span>
-      selected
-    </span>
-
-    <div class="ux-toolbar-actions" id="ux-toolbar-actions">
-      
-    </div>
-
-    <button type="button" class="ux-clear-selection" id="ux-clear-selection">
-      <i class="bi bi-x"></i>
-      Clear
-    </button>
-  </div>
-
-  
-          
-          
-
-
-
-          
-        
-
-        
-  <div class="ux-pagination-parent">
-    <div class="ux-pagination-numbers">
-      
-
-<p class="paginator">
-
-0 Scale-Outs
-
-
-</p>
-
-    </div>
-    <div class="ux-pagination-controls">
-      <form method="get" class="per-page-selector" id="ux-per-page-form">
-        
-
-        <label for="per-page-select" class="per-page-selector__label">
-          Rows per page:
-        </label>
-        <select
-          id="per-page-select"
-          name="per_page"
-          class="per-page-selector__select"
-        >
-          
-            <option value="15" >
-              15
-            </option>
-          
-            <option value="25" selected>
-              25
-            </option>
-          
-            <option value="50" >
-              50
-            </option>
-          
-            <option value="100" >
-              100
-            </option>
-          
-            <option value="200" >
-              200
-            </option>
-          
-        </select>
-      </form>
-    </div>
-  </div>
-
-        </form>
-      </div>
-      
-        
-          <div id="listing-filter">
-            <h2>Filter</h2>
-            <div id="listing-filter-extra-actions">
-              <h3>
-                <a href="#" data-demo-missing="1" class="viewlink">Show counts</a>
-              </h3>
-              
+<form method="post" id="scale-out-form" class="ux-scale-form" novalidate>
+    <div>
+      <fieldset class="module aligned">
+        <h2 class="fieldset-heading">Pending Scale-In</h2>
+        <div class="description">Select a vehicle that has completed scale-in at your site. Only sessions awaiting scale-out are shown.</div>
+        <div class="form-row field-weighing_session">
+          <div>
+            <div class="flex-container">
+              <label class="required" for="id_weighing_session">Pending session (TO / vehicle) <span class="required-asterisk" style="color: #dc2626;" aria-label="required field" title="required field">*</span>:</label>
+              <div class="linked-select ux-scale-picker">
+              <select name="weighing_session" required id="id_weighing_session" data-ux-scale-pick="1">
+                <option value="" selected>---------</option>
+              </select>
+              <a class="linked-select-link change-related" href="#" data-href-template="#__fk__" data-demo-missing="1" title="Change selected Weighing Session"><img src="static/app/img/icon-changelink.svg" alt="" width="20" height="20"></a><a class="linked-select-link view-related" href="#" data-href-template="#__fk__" data-demo-missing="1" title="View selected Weighing Session"><img src="static/app/img/icon-viewlink.svg" alt="" width="20" height="20"></a>
+              <a href="#" data-demo-missing="1" role="button" class="ux-qr-scan-btn"><i class="bi bi-qr-code-scan" aria-hidden="true"></i><span>Scan QR</span></a>
+              </div>
             </div>
-            
-<details data-filter-title="POI" open>
-  <summary>
-     By POI 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="scale-out.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Aquaculture Site (POI-0018)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Green Field Farm (POI-0014)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Production Unit (POI-0016)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Vendor Office (POI-0017)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Waste Management Unit (POI-0015)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhaluka Hub (POI-0003)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Hub (POI-0001)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0002)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0004)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chottogram Hub (POI-0005)</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="scale out at" open>
-  <summary>
-     By scale out at 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="scale-out.html">Any date</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Today</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Past 7 days</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This month</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">This year</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="Empty vehicle" open>
-  <summary>
-     By Empty vehicle 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="scale-out.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Yes</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No</a></li>
-  
-  </ul>
-</details>
-
-<details data-filter-title="is empty vehicle" open>
-  <summary>
-     By is empty vehicle 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="scale-out.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Yes</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">No</a></li>
-  
-  </ul>
-</details>
-
           </div>
-        
-      
+        </div>
+        <div class="form-row field-scale_out_context_panel">
+          <div>
+            <div class="flex-container">
+              <label>Weight context:</label>
+              <div class="readonly"></div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="module aligned">
+        <h2 class="fieldset-heading">Scale-Out Weight &amp; P.C. Code</h2>
+        <div class="description">Enter an independent P.C. code and weight in kilograms. Net weight is the absolute difference between scale-in and scale-out, shown as MT (kg). Mark Empty vehicle when this weighing is the empty (tare) reading.</div>
+        <div class="form-row field-pc_code">
+          <div>
+            <div class="flex-container">
+              <label class="required" for="id_pc_code">P.C. Code <span class="required-asterisk" style="color: #dc2626;" aria-label="required field" title="required field">*</span>:</label>
+              <input type="text" name="pc_code" class="vTextField vRequiredField" maxlength="50" required aria-required="true" id="id_pc_code">
+            </div>
+          </div>
+        </div>
+        <div class="form-row field-weight_kg">
+          <div>
+            <div class="flex-container">
+              <label class="required" for="id_weight_kg">Weight (kg) <span class="required-asterisk" style="color: #dc2626;" aria-label="required field" title="required field">*</span>:</label>
+              <input type="number" name="weight_kg" min="0" step="0.01" class="vRequiredField" required aria-required="true" aria-describedby="id_weight_kg_helptext" id="id_weight_kg">
+            </div>
+            <div class="help" id="id_weight_kg_helptext">
+              <div>Enter weighbridge weight in kilograms. Zero is allowed. Stored as MT (÷ 1000).</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-row field-is_empty_vehicle">
+          <div>
+            <div class="flex-container checkbox-row">
+              <input type="checkbox" name="is_empty_vehicle" id="id_is_empty_vehicle"><label class="vCheckboxLabel" for="id_is_empty_vehicle">Empty vehicle</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <div class="submit-row">
+        <a href="scale-out.html" class="ux-btn-secondary ux-btn-cancel">Cancel</a>
+        <input type="submit" value="Save" class="default ux-btn-save" name="_save">
+      </div>
     </div>
-  </div>
-
-          
+</form>
+</div>
           <br class="clear">
         </div>
         
