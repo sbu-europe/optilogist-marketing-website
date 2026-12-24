@@ -9,6 +9,7 @@
 <script src="static/demo/demo-shim.js?v=mock3"></script>
 <script src="static/demo/master-seed.js?v=mock3"></script>
 <script src="static/demo/master-crud.js?v=mock3"></script>
+<script src="static/demo/col-filter.js?v=mock3" defer></script>
 <title>Select Loading/Unloading Point to change | Demo Agro Ltd Admin</title>
 <link rel="stylesheet" href="static/app/css/base.css">
 
@@ -1493,7 +1494,7 @@
    <div class="text"><span><input type="checkbox" id="action-toggle" aria-label="Select all objects on this page for an action"></span></div>
    <div class="clear"></div>
 </th>
-<th scope="col" class="sortable column-poi">
+<th scope="col" class="sortable column-poi" data-ux-poi-filter="POI">
    
    <div class="text"><a href="#" data-demo-missing="1">POI</a></div>
    <div class="clear"></div>
@@ -1635,48 +1636,6 @@
               
             </div>
             
-<details data-filter-title="POI" open>
-  <summary>
-     By POI 
-  </summary>
-  <ul>
-  
-    <li class="selected">
-    <a href="load-points.html">All</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Aquaculture Site (POI-0018)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Green Field Farm (POI-0014)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Barishal Production Unit (POI-0016)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Vendor Office (POI-0017)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Waste Management Unit (POI-0015)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhaluka Hub (POI-0003)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Bhola Hub (POI-0001)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0002)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chittagong Hub (POI-0004)</a></li>
-  
-    <li>
-    <a href="#" data-demo-missing="1">Chottogram Hub (POI-0005)</a></li>
-  
-  </ul>
-</details>
-
 <details data-filter-title="Operation Type" open>
   <summary>
      By Operation Type 
